@@ -1,6 +1,6 @@
 # geosapi - R Interface to GeoServer REST API
 
-## Background
+_**Documentation under creation**_
 
 Until now, equivalent tools were existing for other programming languages (e.g. Java, Python) but not in R. [geosapi](https//github.com/eblondel/geosapi) intends to provide R native interface to the GeoServer REST API, in order to facilitate publication of geographic data resources from R to [GeoServer](http://geoserver.org/).
 
