@@ -19,7 +19,8 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 [4.1 Installation](#install_guide)<br/>
 [4.2 GSManager: Connect to GeoServer REST API](#GSManager)<br/>
 [4.3 Access GeoServer resource managers](#GSManagers)<br/>
-[**5. Issue reporting**](#package_issues)<br/>
+[**5. API Documentation](#package_api)<br/>
+[**6. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
 ### 1. Overview and vision
@@ -77,9 +78,13 @@ The ``GSManager`` allows accessing the different resource managers. The followin
 * ``GSWorkspaceManager``: Manage ``workspaces``
 * ``GSDataStoreManager``: Manage ``dataStores``
 
+<a name="package_api"/>
+### 5. API documentation
+
+TBD
 
 <a name="package_issues"/>
-### 7. Issue reporting
+### 6. Issue reporting
 ***
 
 Issues can be reported at https://github.com/eblondel/geosapi/issues
