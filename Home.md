@@ -1,0 +1,86 @@
+# geosapi - R Interface to GeoServer REST API
+
+## Background
+
+Until now, equivalent tools were existing for other programming languages (e.g. Java, Python) but not in R. [geosapi](https//github.com/eblondel/geosapi) intends to provide R native interface to the GeoServer REST API, in order to facilitate publication of geographic data resources from R to [GeoServer](http://geoserver.org/).
+
+***
+
+If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.blondel1@gmail.com) 
+
+***
+
+**Table of contents**
+
+[**1. Overview**](#package_overview)<br/>
+[**2. Package status**](#package_status)<br/>
+[**3. Credits**](#package_credits)<br/>
+[**4. User guide**](#user_guide)<br/>
+[4.1 Installation](#install_guide)<br/>
+[4.2 GSManager: Connect to GeoServer REST API](#GSManager)<br/>
+[4.3 Access GeoServer resource managers](#GSManagers)<br/>
+[**5. Issue reporting**](#package_issues)<br/>
+
+<a name="package_overview"/>
+### 1. Overview and vision
+***
+
+TBD
+
+<a name="package_status"/>
+### 2. Development status
+***
+
+Under development. A first release to CRAN is expected soon.
+
+<a name="package_credits"/>
+### 3. Credits
+***
+
+(c) 2016, Emmanuel Blondel
+
+Package distributed under MIT license.
+
+If you use ``geosapi``, i would be very grateful if you can add a citation in your published work. By citing ``geosapi``, beyond acknowledging the work, you contribute to make it more visible and guarantee its growing and sustainability. You can get the preferred citation by running ```citation("geosapi)``` in R.
+
+<a name="user_guide"/>
+### 4. User guide
+***
+
+<a name="install_guide"/>
+#### 4.1 How to install geosapi in R
+
+For now, the package can be installed from Github
+```R
+install.packages("devtools")
+```
+Once the devtools package loaded, you can use the install_github to install ``geosapi. By default, package will be installed from ``master`` which is the current version in development (likely to be unstable). 
+
+```R
+require("devtools")
+install_github("eblondel/geosapi")
+```
+
+<a name="GSManager"/>
+#### 4.2 Connect to GeoServer REST API 
+
+The main entry point of ``geosapi`` is the ``GSManager``. To configure it, enter the following line, specifying the base ``URL`` of your GeoServer, and your credentials:
+```R
+gsman <- GSManager$new("http://localhost:8080/geoserver", "admin", "geoserver")
+```
+
+<a name="GSManagers"/>
+#### 4.2 Access GeoServer resource managers
+
+The ``GSManager`` allows accessing the different resource managers. The following ``managers`` are available:
+* ``GSNamespaceManager``: Manage ``namespaces``
+* ``GSWorkspaceManager``: Manage ``workspaces``
+* ``GSDataStoreManager``: Manage ``dataStores``
+
+
+<a name="package_issues"/>
+### 7. Issue reporting
+***
+
+Issues can be reported at https://github.com/eblondel/geosapi/issues
+
