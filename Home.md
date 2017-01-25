@@ -72,8 +72,8 @@ gsman <- GSManager$new("http://localhost:8080/geoserver", "admin", "geoserver")
 
 By default, the ``geosapi`` **logger** is deactivated. To enable the logger, specify the level of log you wish as parameter of the above R code. Two logging levels are available:
 
-*``INFO``: will print the ``geosapi`` logs. Three types of messages can be distinguished: ``INFO``, ``WARN``, ``ERROR``. The latter is generally associated with a ``stop`` and indicate an blocking error for the R method executed.
-*``DEBUG`` will print the above ``geosapi`` logs, and report all logs from HTTP requests performed with ``cURL``
+* ``INFO``: will print the ``geosapi`` logs. Three types of messages can be distinguished: ``INFO``, ``WARN``, ``ERROR``. The latter is generally associated with a ``stop`` and indicate an blocking error for the R method executed.
+* ``DEBUG`` will print the above ``geosapi`` logs, and report all logs from HTTP requests performed with ``cURL``
 
 <a name="GSManagers"/>
 #### 4.2 Access GeoServer resource managers
