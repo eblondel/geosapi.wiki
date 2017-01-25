@@ -67,7 +67,11 @@ install_github("eblondel/geosapi")
 
 The main entry point of ``geosapi`` is the ``GSManager``. To configure it, enter the following line, specifying the base ``URL`` of your GeoServer, and your credentials:
 ```R
-gsman <- GSManager$new("http://localhost:8080/geoserver", "admin", "geoserver", logger = NULL)
+gsman <- GSManager$new(
+    url = "http://localhost:8080/geoserver", #baseUrl of the Geoserver
+    user = "admin", pwd = "geoserver", #credentials
+    logger = NULL #logger, for info or debugging purpose
+)
 ```
 
 By default, the ``geosapi`` **logger** is deactivated. To enable the logger, specify the level of log you wish as parameter of the above R code. Two logging levels are available:
