@@ -31,7 +31,7 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;[4.5 GeoServer ``dataStores``](#GSDataStore)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1 Get a (list of) ``dataStore(s)``](#GSDataStore-get)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2 Create a new ``dataStore``](#GSDataStore-create)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2.1 Shapefile](#GSShapefileDataStore-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2.1 Create a **Shapefile** ``dataStore``](#GSShapefileDataStore-create)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3 Update a new ``dataStore``](#GSDataStore-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4 Delete a new ``dataStore``](#GSDataStore-delete)<br/>
 [**5. API Documentation**](#package_api)<br/>
@@ -206,7 +206,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ##### 4.5.2 Create a new ``dataStore``
 
 <a name="GSShapefileDataStore-create"/>
-##### 4.5.2.1 Create a new ``dataStore``
+##### 4.5.2.1 Create a **Shapefile** ``dataStore``
 
 ```R
   ds = GSShapefileDataStore$new(dataStore="topp_datastore",
