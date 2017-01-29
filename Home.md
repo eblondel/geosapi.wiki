@@ -28,6 +28,11 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.2 Create a new ``namespace``](#GSNamespace-create)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.3 Update a new ``namespace``](#GSNamespace-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.4 Delete a new ``namespace``](#GSNamespace-delete)<br/>
+&nbsp;&nbsp;&nbsp;[4.5 GeoServer ``dataStores``](#GSDataStore)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1 Get a (list of) ``dataStore(s)``](#GSDataStore-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2 Create a new ``dataStore``](#GSDataStore-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3 Update a new ``dataStore``](#GSDataStore-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4 Delete a new ``dataStore``](#GSDataStore-delete)<br/>
 [**5. API Documentation**](#package_api)<br/>
 [**6. Issue reporting**](#package_issues)<br/>
 
@@ -96,6 +101,8 @@ The ``GSManager`` inherits all methods of resource dependent managers, to provid
 <a name="GSWorkspace"/>
 #### 4.3 Manipulate GeoServer ``workspaces``
 
+>**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/workspaces.html
+
 <a name="GSWorkspace-get"/>
 ##### 4.3.1 Get a (list of) ``workspace(s)``
 
@@ -128,11 +135,15 @@ The ``GSManager`` inherits all methods of resource dependent managers, to provid
 ##### 4.3.4 Delete an existing ``workspace``
 
 ```R
-  deleted <- gsman$deleteWorkspace("geosapi")
+  deleted <- gsman$deleteWorkspace("geosapi", recurse = TRUE)
 ```
+
+The ``recurse`` parameter allows to delete all layers published under the deleted workspace.
 
 <a name="GSNamespace"/>
 #### 4.4 Manipulate GeoServer ``namespaces``
+
+>**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/namespaces.html
 
 <a name="GSNamespace-get"/>
 ##### 4.4.1 Get a (list of) ``namespace(s)``
@@ -166,11 +177,63 @@ The ``GSManager`` inherits all methods of resource dependent managers, to provid
 ##### 4.4.4 Delete an existing ``namespace``
 
 ```R
-  deleted <- gsman$deleteNamespace("geosapi")
+  deleted <- gsman$deleteNamespace("geosapi", recurse = TRUE)
 ```
 
+The ``recurse`` parameter allows to delete all layers published under the deleted namespace.
+
 <a name="GSDataStore"/>
-#### 4.2 Manipulate GeoServer ``datastores``
+#### 4.5 Manipulate GeoServer ``dataStores``
+
+>**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/datastores.html
+
+<a name="GSDataStores-get"/>
+##### 4.4.1 Get a (list of) ``dataStore(s)``
+
+```R
+  #get datastore objects
+  dslist <- gsman$getDataStores()
+
+  #get datastore names only
+  dsnames <- gsman$getDataStoreNames()
+
+  #get datastore by name
+  ns <- gsman$getDataStore("topp", "states_shapefile")
+```
+
+<a name="GSDataStore-create"/>
+##### 4.4.2 Create a new ``dataStore``
+
+<a name="GSShapefileDataStore-create"/>
+##### 4.4.2.1 Create a new ``dataStore``
+
+```R
+  ds = GSShapefileDataStore$new(dataStore="topp_datastore",
+                                description = "topp_datastore description",
+                                enabled = TRUE,
+                                url = "file:data/shapefiles/states.shp")
+  created <- gsman$createDataStore("topp", ds)
+```
+
+<a name="GSDataStore-update"/>
+##### 4.4.3 Update an existing ``dataStore``
+
+```R
+  dataStore <- gsman$getDataStore("topp", "topp_datastore")
+  dataStore$setDescription("topp_datastore updated description")
+  dataStore$setEnabled(FALSE)
+  
+  updated <- gsman$updateDataStore("topp", dataStore)
+```
+
+<a name="GSDataStore-delete"/>
+##### 4.4.4 Delete an existing ``dataStore``
+
+```R
+  deleted <- gsman$deleteDataStore("topp", "topp_datastore", recurse = TRUE)
+```
+
+The ``recurse`` parameter allows to delete all layers published under the deleted datastore.
 
 <a name="package_api"/>
 ### 5. API documentation
