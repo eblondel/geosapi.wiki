@@ -45,6 +45,9 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.2 Create a new ``layer``](#GSLayer-create)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.3 Update a new ``layer``](#GSLayer-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.4 Delete a new ``layer``](#GSLayer-delete)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.5.4 Publication of GeoServer feature layer**](#publishFeatureLayer)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4.1 Publish Geoserver feature layer](#publishFeatureLayer-publish)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4.2 Unpublish Geoserver feature layer](#publishFeatureLayer-unpublish)<br/>
 &nbsp;&nbsp;&nbsp;[**4.6 Manage raster data in GeoServer**](#rasterdata)<br/>
 [**5. API Documentation**](#package_api)<br/>
 [**6. Issue reporting**](#package_issues)<br/>
@@ -364,6 +367,60 @@ This method shows how to _publish_ a created ``featureType`` (as created in [4.6
 
 ```R
   deleted <- gsman$deleteLayer("tasmania_cities2")
+```
+
+<a name="publishFeatureLayer"/>
+##### 4.5.4 Publication of GeoServer feature layer
+
+GeoServer manages feature data layers by means of two different types of resources: the ``featureType`` and the ``layer``. When created, the latter will _publish_ the former. Hence, in order to **publish** a complete feature data layer, two GeoServer resources should be created. The below methods allow the user to do both creation through a **single** method. To distinguish them from the above API methods and avoid confusion, we don't use the terminology **create** / **delete** but **publish** / **unpublish**.
+
+
+<a name="publishFeatureLayer-publish"/>
+###### 4.5.4.1 Publish Geoserver feature layer
+
+The method ``publishLayer`` will sequentially do two requests to GeoServer:
+
+* Create ``featureType``
+* Create ``layer
+
+```R
+  #create featuretype
+  featureType <- GSFeatureType$new()
+  featureType$setName("tasmania_cities2")
+  featureType$setNativeName("tasmania_cities")
+  featureType$setAbstract("abstract")
+  featureType$setTitle("title")
+  featureType$setSrs("EPSG:4326")
+  featureType$setNativeCRS("EPSG:4326")
+  featureType$setEnabled(TRUE)
+  featureType$setProjectionPolicy("REPROJECT_TO_DECLARED")
+  featureType$setLatLonBoundingBox(-180,-90,180,90, crs = "EPSG:4326")
+  featureType$setNativeBoundingBox(-180,-90,180,90, crs ="EPSG:4326") 
+  md1 <- GSMetadataLink$new(type = "text/xml", metadataType = "ISO19115:2003", content = "http://somelink.org/xml")
+  featureType$addMetadataLink(md1)
+  md2 <- GSMetadataLink$new(type = "text/html", metadataType = "ISO19115:2003", content = "http://somelink.org/html")
+  featureType$addMetadataLink(md2)
+  
+  #create layer
+  layer <- GSLayer$new()
+  layer$setName("tasmania_cities2")
+  layer$setDefaultStyle("capitals")
+  
+  #try to publish the complete layer (featuretype + layer)
+  published <- gsman$publishLayer("topp", "taz_shapes", featureType, layer)
+```
+
+<a name="publishFeatureLayer-unpublish"/>
+###### 4.5.4.1 Unpublish Geoserver feature layer
+
+The method ``publishLayer`` will sequentially do two requests to GeoServer:
+
+* Delete ``layer``
+* Delete ``featureType`` 
+
+```R
+  #try to unpublish the complete layer (featuretype + layer)
+  published <- gsman$unpublishLayer("topp", "taz_shapes", "tasmania_cities2")
 ```
 
 <a name="rasterdata"/>
