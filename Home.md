@@ -17,8 +17,17 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 [**3. Credits**](#package_credits)<br/>
 [**4. User guide**](#user_guide)<br/>
 [4.1 Installation](#install_guide)<br/>
-[4.2 GSManager: Connect to GeoServer REST API](#GSManager)<br/>
-[4.3 Access GeoServer resource managers](#GSManagers)<br/>
+[4.2 Connect to GeoServer REST API](#GSManager)<br/>
+[4.3 GeoServer ``workspaces``](#GSWorkspace)<br/>
+[4.3.1 Get a (list of) ``workspace(s)``](#GSWorkspace-get)<br/>
+[4.3.2 Create a new ``workspace``](#GSWorkspace-create)<br/>
+[4.3.3 Update a new ``workspace``](#GSWorkspace-update)<br/>
+[4.3.4 Delete a new ``workspace``](#GSWorkspace-delete)<br/>
+[4.4 GeoServer ``namespaces``](#GSNamespace)<br/>
+[4.4.1 Get a (list of) ``namespace(s)``](#GSNamespace-get)<br/>
+[4.4.2 Create a new ``namespace``](#GSNamespace-create)<br/>
+[4.4.3 Update a new ``namespace``](#GSNamespace-update)<br/>
+[4.4.4 Delete a new ``namespace``](#GSNamespace-delete)<br/>
 [**5. API Documentation](#package_api)<br/>
 [**6. Issue reporting**](#package_issues)<br/>
 
@@ -79,13 +88,59 @@ By default, the ``geosapi`` **logger** is deactivated. To enable the logger, spe
 * ``INFO``: will print the ``geosapi`` logs. Three types of messages can be distinguished: ``INFO``, ``WARN``, ``ERROR``. The latter is generally associated with a ``stop`` and indicate an blocking error for the R method executed.
 * ``DEBUG`` will print the above ``geosapi`` logs, and report all logs from HTTP requests performed with ``cURL``
 
-<a name="GSManagers"/>
-#### 4.2 Access GeoServer resource managers
-
 The ``GSManager`` inherits all methods of resource dependent managers, to provide the users with a single R interface to GeoServer REST API operations. In addition, the ``GSManager`` allows accessing the different resource managers through specific methods. The following ``managers`` are available:
 * ``GSNamespaceManager``: Manage ``namespaces``
 * ``GSWorkspaceManager``: Manage ``workspaces``
 * ``GSDataStoreManager``: Manage ``dataStores``
+
+<a name="GSWorkspace"/>
+#### 4.3 Manipulate GeoServer ``workspaces``
+
+<a name="GSWorkspace-get"/>
+##### 4.3.1 Get a (list of) ``workspace(s)``
+
+TBD
+
+<a name="GSWorkspace-create"/>
+##### 4.3.2 Create a new ``workspace``
+
+TBD
+
+<a name="GSWorkspace-update"/>
+##### 4.3.3 Update an existing ``workspace``
+
+TBD
+
+<a name="GSWorkspace-delete"/>
+##### 4.3.4 Delete an existing ``workspace``
+
+TBD
+
+<a name="GSNamespace"/>
+#### 4.4 Manipulate GeoServer ``namespaces``
+
+<a name="GSNamespace-get"/>
+##### 4.4.1 Get a (list of) ``namespace(s)``
+
+TBD
+
+<a name="GSNamespace-create"/>
+##### 4.4.2 Create a new ``namespace``
+
+TBD
+
+<a name="GSNamespace-update"/>
+##### 4.4.3 Update an existing ``namespace``
+
+TBD
+
+<a name="GSNamespace-delete"/>
+##### 4.4.4 Delete an existing ``namespace``
+
+TBD
+
+<a name="GSDataStore"/>
+#### 4.2 Manipulate GeoServer ``datastores``
 
 <a name="package_api"/>
 ### 5. API documentation
