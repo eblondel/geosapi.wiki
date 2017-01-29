@@ -31,6 +31,7 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;[4.5 GeoServer ``dataStores``](#GSDataStore)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1 Get a (list of) ``dataStore(s)``](#GSDataStore-get)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2 Create a new ``dataStore``](#GSDataStore-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2.1 Shapefile](#GSShapefileDataStore-create)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3 Update a new ``dataStore``](#GSDataStore-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4 Delete a new ``dataStore``](#GSDataStore-delete)<br/>
 [**5. API Documentation**](#package_api)<br/>
@@ -188,7 +189,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/datastores.html
 
 <a name="GSDataStores-get"/>
-##### 4.4.1 Get a (list of) ``dataStore(s)``
+##### 4.5.1 Get a (list of) ``dataStore(s)``
 
 ```R
   #get datastore objects
@@ -202,10 +203,10 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSDataStore-create"/>
-##### 4.4.2 Create a new ``dataStore``
+##### 4.5.2 Create a new ``dataStore``
 
 <a name="GSShapefileDataStore-create"/>
-##### 4.4.2.1 Create a new ``dataStore``
+##### 4.5.2.1 Create a new ``dataStore``
 
 ```R
   ds = GSShapefileDataStore$new(dataStore="topp_datastore",
@@ -216,7 +217,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSDataStore-update"/>
-##### 4.4.3 Update an existing ``dataStore``
+##### 4.5.3 Update an existing ``dataStore``
 
 ```R
   dataStore <- gsman$getDataStore("topp", "topp_datastore")
@@ -227,7 +228,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSDataStore-delete"/>
-##### 4.4.4 Delete an existing ``dataStore``
+##### 4.5.4 Delete an existing ``dataStore``
 
 ```R
   deleted <- gsman$deleteDataStore("topp", "topp_datastore", recurse = TRUE)
