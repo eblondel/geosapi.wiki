@@ -34,6 +34,11 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2.1 Create a **Shapefile** ``dataStore``](#GSShapefileDataStore-create)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3 Update a new ``dataStore``](#GSDataStore-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4 Delete a new ``dataStore``](#GSDataStore-delete)<br/>
+&nbsp;&nbsp;&nbsp;[4.6 GeoServer ``featureTypes``](#GSFeatureType)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1 Get a (list of) ``featureType(s)``](#GSFeatureType-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.2 Create a new ``featureType``](#GSFeatureType-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.3 Update a new ``featureType``](#GSFeatureType-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.4 Delete a new ``featureType``](#GSFeatureType-delete)<br/>
 [**5. API Documentation**](#package_api)<br/>
 [**6. Issue reporting**](#package_issues)<br/>
 
@@ -193,10 +198,10 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 
 ```R
   #get datastore objects
-  dslist <- gsman$getDataStores()
+  dslist <- gsman$getDataStores("topp")
 
   #get datastore names only
-  dsnames <- gsman$getDataStoreNames()
+  dsnames <- gsman$getDataStoreNames("topp")
 
   #get datastore by name
   ns <- gsman$getDataStore("topp", "states_shapefile")
@@ -235,6 +240,75 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 The ``recurse`` parameter allows to delete all layers published under the deleted datastore.
+
+
+<a name="GSFeatureType"/>
+#### 4.6 Manipulate GeoServer ``featureType``
+
+>**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/featuretypes.html
+
+<a name="GSFeatureType-get"/>
+##### 4.6.1 Get a (list of) ``featureType(s)``
+
+```R
+  #get featureType objects
+  ftlist <- gsman$getFeatureTypes("topp", "taz_shapes")
+
+  #get featureType names only
+  ftnames <- gsman$getFeatureTypeNames()
+
+  #get featureType by name
+  ft <- gsman$getFeatureType("topp", "taz_shapes", "tasmania_cities")
+```
+
+<a name="GSFeatureType-create"/>
+##### 4.6.2 Create a new ``featureType``
+
+```R
+  #create featuretype object
+  featureType <- GSFeatureType$new()
+  featureType$setName("tasmania_cities2")
+  featureType$setNativeName("tasmania_cities")
+  featureType$setAbstract("abstract")
+  featureType$setTitle("title")
+  featureType$setSrs("EPSG:4326")
+  featureType$setNativeCRS("EPSG:4326")
+  featureType$setEnabled(TRUE)
+  featureType$setProjectionPolicy("REPROJECT_TO_DECLARED")
+  featureType$setLatLonBoundingBox(-180,-90,180,90, crs = "EPSG:4326")
+  featureType$setNativeBoundingBox(-180,-90,180,90, crs ="EPSG:4326") 
+  
+  md1 <- GSMetadataLink$new(type = "text/xml", metadataType = "ISO19115:2003", content = "http://somelink.org/xml")
+  featureType$addMetadataLink(md)
+  md2 <- GSMetadataLink$new(type = "text/html", metadataType = "ISO19115:2003", content = "http://somelink.org/html")
+  featureType$addMetadataLink(md2)
+
+  #create the feature type in GeoServer
+  created <- gsman$createFeatureType("topp", "taz_shapes", featureType)
+```
+
+<a name="GSFeatureType-update"/>
+##### 4.6.3 Update an existing ``featureType``
+
+```R
+  #fetch featureType and update some properties
+  featureType <- gsman$getFeatureType("topp", "taz_shapes", "tasmania_cities2")
+  featureType$setAbstract("abstract updated")
+  featureType$setEnabled(FALSE)
+  
+  #update featureType in GeoServer
+  updated <- gsman$updateFeatureType("topp", "taz_shapes", featureType)
+```
+
+<a name="GSFeatureType-delete"/>
+##### 4.6.4 Delete an existing ``featureType``
+
+```R
+  deleted <- gsman$deleteFeatureType("topp", "taz_shapes", "tasmania_cities2", recurse = TRUE)
+```
+
+The ``recurse`` parameter allows to delete the layer published for the deleted featureType.
+
 
 <a name="package_api"/>
 ### 5. API documentation
