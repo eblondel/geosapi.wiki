@@ -309,6 +309,52 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 
 The ``recurse`` parameter allows to delete the layer published for the deleted featureType.
 
+<a name="GSLayer"/>
+#### 4.7 Manipulate GeoServer ``layers``
+
+>**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/layers.html
+
+<a name="GSLayer-get"/>
+##### 4.7.1 Get a (list of) ``layer(s)``
+
+```R
+  #get layer objects
+  layers <- gsman$getLayers()
+
+  #get layer names only
+  layerNames <- gsman$getLayerNames()
+
+  #get layer by name
+  layer <- gsman$getLayer("tasmania_cities")
+```
+
+<a name="GSLayer-create"/>
+##### 4.7.2 Create a new ``layer``
+
+This method shows how to _publish_ a created ``featureType`` (as created in [4.6.2 Create a new ``FeatureType``](https://github.com/eblondel/geosapi/wiki#GSFeatureType-create))
+
+```R
+  layer <- GSLayer$new()
+  layer$setName("tasmania_cities2")
+  layer$setDefaultStyle("capitals")
+  created <- gsman$createLayer(layer)
+```
+
+<a name="GSLayer-update"/>
+##### 4.7.3 Update an existing ``layer``
+
+```R
+  lyr <- gsman$getLayer("tasmania_cities")
+  lyr$setDefaultStyle("generic")
+  updated <- gsman$updateLayer(lyr)
+```
+
+<a name="GSLayer-delete"/>
+##### 4.7.4 Delete an existing ``layer``
+
+```R
+  deleted <- gsman$deleteLayer("tasmania_cities2")
+```
 
 <a name="package_api"/>
 ### 5. API documentation
