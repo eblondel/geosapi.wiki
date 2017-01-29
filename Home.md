@@ -39,6 +39,11 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.2 Create a new ``featureType``](#GSFeatureType-create)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.3 Update a new ``featureType``](#GSFeatureType-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.4 Delete a new ``featureType``](#GSFeatureType-delete)<br/>
+&nbsp;&nbsp;&nbsp;[4.7 GeoServer ``layers``](#GSLayer)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.1 Get a (list of) ``layer(s)``](#GSLayer-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.2 Create a new ``layer``](#GSLayer-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.3 Update a new ``layer``](#GSLayer-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.4 Delete a new ``layer``](#GSLayer-delete)<br/>
 [**5. API Documentation**](#package_api)<br/>
 [**6. Issue reporting**](#package_issues)<br/>
 
