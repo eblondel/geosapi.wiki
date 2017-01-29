@@ -99,22 +99,37 @@ The ``GSManager`` inherits all methods of resource dependent managers, to provid
 <a name="GSWorkspace-get"/>
 ##### 4.3.1 Get a (list of) ``workspace(s)``
 
-TBD
+```R
+  #get workspace objects
+  wslist <- gsman$getWorkspaces()
+
+  #get workspace names only
+  wsnames <- gsman$getWorkspaceNames()
+
+  #get workspace by name
+  ws <- gsman$getWorkspace("topp")
+```
 
 <a name="GSWorkspace-create"/>
 ##### 4.3.2 Create a new ``workspace``
 
-TBD
+```R
+  created <- gsman$createWorkspace("geosapi", "http://geoapi")
+```
 
 <a name="GSWorkspace-update"/>
 ##### 4.3.3 Update an existing ``workspace``
 
-TBD
+```R
+  updated <- gsman$updateWorkspace("geosapi", "http://newgeoapi")
+```
 
 <a name="GSWorkspace-delete"/>
 ##### 4.3.4 Delete an existing ``workspace``
 
-TBD
+```R
+  deleted <- gsman$deleteWorkspace("geosapi")
+```
 
 <a name="GSNamespace"/>
 #### 4.4 Manipulate GeoServer ``namespaces``
