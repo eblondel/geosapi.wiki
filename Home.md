@@ -137,22 +137,37 @@ The ``GSManager`` inherits all methods of resource dependent managers, to provid
 <a name="GSNamespace-get"/>
 ##### 4.4.1 Get a (list of) ``namespace(s)``
 
-TBD
+```R
+  #get namespace objects
+  nslist <- gsman$getNamespaces()
+
+  #get namespace names only
+  nsnames <- gsman$getNamespaceNames()
+
+  #get namespace by name
+  ns <- gsman$getNamespace("topp")
+```
 
 <a name="GSNamespace-create"/>
 ##### 4.4.2 Create a new ``namespace``
 
-TBD
+```R
+  created <- gsman$createNamespace("geosapi", "http://geoapi")
+```
 
 <a name="GSNamespace-update"/>
 ##### 4.4.3 Update an existing ``namespace``
 
-TBD
+```R
+  updated <- gsman$updateNamespace("geosapi", "http://newgeoapi")
+```
 
 <a name="GSNamespace-delete"/>
 ##### 4.4.4 Delete an existing ``namespace``
 
-TBD
+```R
+  deleted <- gsman$deleteNamespace("geosapi")
+```
 
 <a name="GSDataStore"/>
 #### 4.2 Manipulate GeoServer ``datastores``
