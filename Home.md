@@ -381,7 +381,7 @@ GeoServer manages feature data layers by means of two different types of resourc
 The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 * Create ``featureType``
-* Create ``layer
+* Create ``layer``
 
 ```R
   #create featuretype
