@@ -16,19 +16,19 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 [**2. Package status**](#package_status)<br/>
 [**3. Credits**](#package_credits)<br/>
 [**4. User guide**](#user_guide)<br/>
-[4.1 Installation](#install_guide)<br/>
-[4.2 Connect to GeoServer REST API](#GSManager)<br/>
-[4.3 GeoServer ``workspaces``](#GSWorkspace)<br/>
-[4.3.1 Get a (list of) ``workspace(s)``](#GSWorkspace-get)<br/>
-[4.3.2 Create a new ``workspace``](#GSWorkspace-create)<br/>
-[4.3.3 Update a new ``workspace``](#GSWorkspace-update)<br/>
-[4.3.4 Delete a new ``workspace``](#GSWorkspace-delete)<br/>
-[4.4 GeoServer ``namespaces``](#GSNamespace)<br/>
-[4.4.1 Get a (list of) ``namespace(s)``](#GSNamespace-get)<br/>
-[4.4.2 Create a new ``namespace``](#GSNamespace-create)<br/>
-[4.4.3 Update a new ``namespace``](#GSNamespace-update)<br/>
-[4.4.4 Delete a new ``namespace``](#GSNamespace-delete)<br/>
-[**5. API Documentation](#package_api)<br/>
+&nbsp;&nbsp;&nbsp;[4.1 Installation](#install_guide)<br/>
+&nbsp;&nbsp;&nbsp;[4.2 Connect to GeoServer REST API](#GSManager)<br/>
+&nbsp;&nbsp;&nbsp;[4.3 GeoServer ``workspaces``](#GSWorkspace)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Get a (list of) ``workspace(s)``](#GSWorkspace-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 Create a new ``workspace``](#GSWorkspace-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 Update a new ``workspace``](#GSWorkspace-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 Delete a new ``workspace``](#GSWorkspace-delete)<br/>
+&nbsp;&nbsp;&nbsp;[4.4 GeoServer ``namespaces``](#GSNamespace)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.1 Get a (list of) ``namespace(s)``](#GSNamespace-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.2 Create a new ``namespace``](#GSNamespace-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.3 Update a new ``namespace``](#GSNamespace-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.4 Delete a new ``namespace``](#GSNamespace-delete)<br/>
+[**5. API Documentation**](#package_api)<br/>
 [**6. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
