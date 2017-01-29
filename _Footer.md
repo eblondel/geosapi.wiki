@@ -1,0 +1,1 @@
+Copyright (c) 2016 Emmanuel Blondel — **geosapi**: R Interface to GeoServer REST API
