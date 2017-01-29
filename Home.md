@@ -28,22 +28,24 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.2 Create a new ``namespace``](#GSNamespace-create)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.3 Update a new ``namespace``](#GSNamespace-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.4 Delete a new ``namespace``](#GSNamespace-delete)<br/>
-&nbsp;&nbsp;&nbsp;[4.5 GeoServer ``dataStores``](#GSDataStore)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1 Get a (list of) ``dataStore(s)``](#GSDataStore-get)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2 Create a new ``dataStore``](#GSDataStore-create)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2.1 Create a **Shapefile** ``dataStore``](#GSShapefileDataStore-create)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3 Update a new ``dataStore``](#GSDataStore-update)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4 Delete a new ``dataStore``](#GSDataStore-delete)<br/>
-&nbsp;&nbsp;&nbsp;[4.6 GeoServer ``featureTypes``](#GSFeatureType)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1 Get a (list of) ``featureType(s)``](#GSFeatureType-get)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.2 Create a new ``featureType``](#GSFeatureType-create)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.3 Update a new ``featureType``](#GSFeatureType-update)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.4 Delete a new ``featureType``](#GSFeatureType-delete)<br/>
-&nbsp;&nbsp;&nbsp;[4.7 GeoServer ``layers``](#GSLayer)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.1 Get a (list of) ``layer(s)``](#GSLayer-get)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.2 Create a new ``layer``](#GSLayer-create)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.3 Update a new ``layer``](#GSLayer-update)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.4 Delete a new ``layer``](#GSLayer-delete)<br/>
+&nbsp;&nbsp;&nbsp;[4.5 Manage **vector data** in GeoServer](#vectordata)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1 GeoServer ``dataStores``](#GSDataStore)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.1 Get a (list of) ``dataStore(s)``](#GSDataStore-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.2 Create a new ``dataStore``](#GSDataStore-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.2.1 Create a **Shapefile** ``dataStore``](#GSShapefileDataStore-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.3 Update a new ``dataStore``](#GSDataStore-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.4 Delete a new ``dataStore``](#GSDataStore-delete)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2 GeoServer ``featureTypes``](#GSFeatureType)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2.1 Get a (list of) ``featureType(s)``](#GSFeatureType-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2.2 Create a new ``featureType``](#GSFeatureType-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2.3 Update a new ``featureType``](#GSFeatureType-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2.4 Delete a new ``featureType``](#GSFeatureType-delete)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3 GeoServer ``layers``](#GSLayer)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.1 Get a (list of) ``layer(s)``](#GSLayer-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.2 Create a new ``layer``](#GSLayer-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.3 Update a new ``layer``](#GSLayer-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.4 Delete a new ``layer``](#GSLayer-delete)<br/>
+&nbsp;&nbsp;&nbsp;[4.6 Manage **raster data** in GeoServer](#rasterdata)<br/>
 [**5. API Documentation**](#package_api)<br/>
 [**6. Issue reporting**](#package_issues)<br/>
 
@@ -193,13 +195,16 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 
 The ``recurse`` parameter allows to delete all layers published under the deleted namespace.
 
+<a name="vectordata"/>
+#### 4.5 Manage **vector data** with GeoServer
+
 <a name="GSDataStore"/>
-#### 4.5 Manipulate GeoServer ``dataStores``
+##### 4.5.1 Manipulate GeoServer ``dataStores``
 
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/datastores.html
 
 <a name="GSDataStores-get"/>
-##### 4.5.1 Get a (list of) ``dataStore(s)``
+###### 4.5.1.1 Get a (list of) ``dataStore(s)``
 
 ```R
   #get datastore objects
@@ -213,10 +218,10 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSDataStore-create"/>
-##### 4.5.2 Create a new ``dataStore``
+###### 4.5.1.2 Create a new ``dataStore``
 
 <a name="GSShapefileDataStore-create"/>
-##### 4.5.2.1 Create a **Shapefile** ``dataStore``
+####### 4.5.1.2.1 Create a **Shapefile** ``dataStore``
 
 ```R
   ds = GSShapefileDataStore$new(dataStore="topp_datastore",
@@ -227,7 +232,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSDataStore-update"/>
-##### 4.5.3 Update an existing ``dataStore``
+###### 4.5.1.3 Update an existing ``dataStore``
 
 ```R
   dataStore <- gsman$getDataStore("topp", "topp_datastore")
@@ -238,7 +243,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSDataStore-delete"/>
-##### 4.5.4 Delete an existing ``dataStore``
+###### 4.5.1.4 Delete an existing ``dataStore``
 
 ```R
   deleted <- gsman$deleteDataStore("topp", "topp_datastore", recurse = TRUE)
@@ -248,12 +253,12 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 
 
 <a name="GSFeatureType"/>
-#### 4.6 Manipulate GeoServer ``featureType``
+##### 4.5.2 Manipulate GeoServer ``featureType``
 
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/featuretypes.html
 
 <a name="GSFeatureType-get"/>
-##### 4.6.1 Get a (list of) ``featureType(s)``
+###### 4.5.2.1 Get a (list of) ``featureType(s)``
 
 ```R
   #get featureType objects
@@ -267,7 +272,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSFeatureType-create"/>
-##### 4.6.2 Create a new ``featureType``
+###### 4.5.2.2 Create a new ``featureType``
 
 ```R
   #create featuretype object
@@ -293,7 +298,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSFeatureType-update"/>
-##### 4.6.3 Update an existing ``featureType``
+###### 4.5.2.3 Update an existing ``featureType``
 
 ```R
   #fetch featureType and update some properties
@@ -306,7 +311,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSFeatureType-delete"/>
-##### 4.6.4 Delete an existing ``featureType``
+###### 4.5.2.4 Delete an existing ``featureType``
 
 ```R
   deleted <- gsman$deleteFeatureType("topp", "taz_shapes", "tasmania_cities2", recurse = TRUE)
@@ -315,12 +320,12 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 The ``recurse`` parameter allows to delete the layer published for the deleted featureType.
 
 <a name="GSLayer"/>
-#### 4.7 Manipulate GeoServer ``layers``
+##### 4.5.3 Manipulate GeoServer ``layers``
 
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/layers.html
 
 <a name="GSLayer-get"/>
-##### 4.7.1 Get a (list of) ``layer(s)``
+###### 4.5.3.1 Get a (list of) ``layer(s)``
 
 ```R
   #get layer objects
@@ -334,7 +339,7 @@ The ``recurse`` parameter allows to delete the layer published for the deleted f
 ```
 
 <a name="GSLayer-create"/>
-##### 4.7.2 Create a new ``layer``
+###### 4.5.3.2 Create a new ``layer``
 
 This method shows how to _publish_ a created ``featureType`` (as created in [4.6.2 Create a new ``FeatureType``](https://github.com/eblondel/geosapi/wiki#GSFeatureType-create))
 
@@ -346,7 +351,7 @@ This method shows how to _publish_ a created ``featureType`` (as created in [4.6
 ```
 
 <a name="GSLayer-update"/>
-##### 4.7.3 Update an existing ``layer``
+###### 4.5.3.3 Update an existing ``layer``
 
 ```R
   lyr <- gsman$getLayer("tasmania_cities")
@@ -355,11 +360,16 @@ This method shows how to _publish_ a created ``featureType`` (as created in [4.6
 ```
 
 <a name="GSLayer-delete"/>
-##### 4.7.4 Delete an existing ``layer``
+###### 4.5.3.4 Delete an existing ``layer``
 
 ```R
   deleted <- gsman$deleteLayer("tasmania_cities2")
 ```
+
+<a name="rasterdata"/>
+#### 4.6. Manage **raster data** with GeoServer
+
+Currently not supported with ``geosapi`` R package
 
 <a name="package_api"/>
 ### 5. API documentation
