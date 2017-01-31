@@ -350,6 +350,7 @@ This method shows how to _publish_ a created ``featureType`` (as created in [4.6
   layer <- GSLayer$new()
   layer$setName("tasmania_cities2")
   layer$setDefaultStyle("capitals")
+  layer$addStyle("generic")
   created <- gsman$createLayer(layer)
 ```
 
@@ -405,6 +406,7 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
   layer <- GSLayer$new()
   layer$setName("tasmania_cities2")
   layer$setDefaultStyle("capitals")
+  layer$addStyle("generic")
   
   #try to publish the complete layer (featuretype + layer)
   published <- gsman$publishLayer("topp", "taz_shapes", featureType, layer)
