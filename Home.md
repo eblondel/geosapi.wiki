@@ -1,8 +1,10 @@
 # geosapi - R Interface to GeoServer REST API
 
-_**Documentation under creation**_
 
-Until now, equivalent tools were existing for other programming languages (e.g. Java, Python) but not in R. [geosapi](https//github.com/eblondel/geosapi) intends to provide R native interface to the GeoServer REST API, in order to facilitate publication of geographic data resources from R to [GeoServer](http://geoserver.org/).
+R Interface to GeoServer REST API – Allows to perform programmatically from R
+
+* CRUD operations (Create, Read, Update, Delete)  on GeoServer resources including ``workspace``, ``namespaces``, ``dataStores`` ``featureTypes``, ``layers``, ``styles``, etc. 
+* Data upload to Geoserver data directory (e.g. upload shapefile)
 
 ***
 
@@ -61,7 +63,7 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 ### 1. Overview and vision
 ***
 
-TBD
+Until now, equivalent tools were existing for other programming languages (e.g. Java, Python) but not in R. [geosapi](https//github.com/eblondel/geosapi) intends to provide R native interface to the GeoServer REST API, in order to facilitate publication of geographic data resources from R to [GeoServer](http://geoserver.org/).
 
 <a name="package_status"/>
 ### 2. Development status
