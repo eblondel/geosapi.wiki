@@ -49,6 +49,11 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4.1 Publish Geoserver feature layer](#publishFeatureLayer-publish)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4.2 Unpublish Geoserver feature layer](#publishFeatureLayer-unpublish)<br/>
 &nbsp;&nbsp;&nbsp;[**4.6 Manage raster data in GeoServer**](#rasterdata)<br/>
+&nbsp;&nbsp;&nbsp;[**4.7 Manage styles in GeoServer**](#styles)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.1 Get a (list of) ``style(s)``](#GSStyle-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.2 Create a new ``style``](#GSStyle-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.3 Update a new ``style``](#GSStyle-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.4 Delete a new ``style``](#GSStyle-delete)<br/>
 [**5. API Documentation**](#package_api)<br/>
 [**6. Issue reporting**](#package_issues)<br/>
 
@@ -429,6 +434,51 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 #### 4.6. Manage **raster data** with GeoServer
 
 Currently not supported with ``geosapi`` R package
+
+<a name="styles"/>
+#### 4.7. Manage **styles** with GeoServer
+
+<a name="GSStyle-get"/>
+##### 4.7.1 Get a (list of) ``style``(s)
+
+```R
+  styles <- gsman$getStyles()
+  stylenames <- gsman$getStyleNames()
+  style <- gsman$getStyle("capitals")
+```
+
+From GeoServer 2.2, it is also possible to get the content of a style, ie the SLD body:
+
+```R
+  sld <- gsman$getSLDBody("capitals")
+```
+
+<a name="GSStyle-create"/>
+##### 4.7.2 Create a new ``style``
+
+```R
+  sldFile <- system.file("extdata", "mystyle.sld", package = "geosapi") #to use 'file' argument of gsman$createStyle
+  sldStyle <- xmlParse(sldFile) #to use 'sldBody' argument of gsman$createStyle
+  created <- gsman$createStyle(file = sldFile, name = "mystyle")
+```
+
+<a name="GSStyle-update"/>
+##### 4.7.3 Update a new ``style``
+
+```R
+  sldFile2 <- system.file("extdata", "mystyle2.sld", package = "geosapi") #to use 'file' argument of gsman$updateStyle
+  sldStyle2 <- xmlParse(sldFile2) #to use 'sldBody' argument of gsman$updateStyle
+  updated <- gsman$updateStyle(sldBody = sldStyle2, name = "mystyle")
+```
+
+<a name="GSStyle-delete"/>
+##### 4.7.4 Delete an existing ``style``
+
+```R
+  deleted <- gsman$deleteStyle("mystyle", recurse = TRUE, purge = TRUE)
+```
+
+All methods describe here above also support a ``ws`` argument where a workspace can be specified.
 
 <a name="package_api"/>
 ### 5. API documentation
