@@ -69,7 +69,9 @@ Until now, equivalent tools were existing for other programming languages (e.g. 
 ### 2. Development status
 ***
 
-Under development. A first release to CRAN is expected soon.
+Under development. Vector data management is currently supported with the first release of geosapi.
+
+Published on CRAN
 
 <a name="package_credits"/>
 ### 3. Credits
