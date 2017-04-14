@@ -60,12 +60,14 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 [**6. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
+
 ### 1. Overview and vision
 ***
 
 Until now, equivalent tools were existing for other programming languages (e.g. Java, Python) but not in R. [geosapi](https//github.com/eblondel/geosapi) intends to provide R native interface to the GeoServer REST API, in order to facilitate publication of geographic data resources from R to [GeoServer](http://geoserver.org/).
 
 <a name="package_status"/>
+
 ### 2. Development status
 ***
 
@@ -74,6 +76,7 @@ Under development. Vector data management is currently supported with the first 
 Published on CRAN
 
 <a name="package_credits"/>
+
 ### 3. Credits
 ***
 
@@ -84,10 +87,12 @@ Package distributed under MIT license.
 If you use ``geosapi``, i would be very grateful if you can add a citation in your published work. By citing ``geosapi``, beyond acknowledging the work, you contribute to make it more visible and guarantee its growing and sustainability. You can get the preferred citation by running ```citation("geosapi)``` in R.
 
 <a name="user_guide"/>
+
 ### 4. User guide
 ***
 
 <a name="install_guide"/>
+
 #### 4.1 How to install geosapi in R
 
 For now, the package can be installed from Github
@@ -102,6 +107,7 @@ install_github("eblondel/geosapi")
 ```
 
 <a name="GSManager"/>
+
 #### 4.2 Connect to GeoServer REST API 
 
 The main entry point of ``geosapi`` is the ``GSManager``. To configure it, enter the following line, specifying the base ``URL`` of your GeoServer, and your credentials:
@@ -124,11 +130,13 @@ The ``GSManager`` inherits all methods of resource dependent managers, to provid
 * ``GSDataStoreManager``: Manage ``dataStores``
 
 <a name="GSWorkspace"/>
+
 #### 4.3 Manipulate GeoServer ``workspaces``
 
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/workspaces.html
 
 <a name="GSWorkspace-get"/>
+
 ##### 4.3.1 Get a (list of) ``workspace(s)``
 
 ```R
@@ -143,6 +151,7 @@ The ``GSManager`` inherits all methods of resource dependent managers, to provid
 ```
 
 <a name="GSWorkspace-create"/>
+
 ##### 4.3.2 Create a new ``workspace``
 
 ```R
@@ -150,6 +159,7 @@ The ``GSManager`` inherits all methods of resource dependent managers, to provid
 ```
 
 <a name="GSWorkspace-update"/>
+
 ##### 4.3.3 Update an existing ``workspace``
 
 ```R
@@ -157,6 +167,7 @@ The ``GSManager`` inherits all methods of resource dependent managers, to provid
 ```
 
 <a name="GSWorkspace-delete"/>
+
 ##### 4.3.4 Delete an existing ``workspace``
 
 ```R
@@ -171,6 +182,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/namespaces.html
 
 <a name="GSNamespace-get"/>
+
 ##### 4.4.1 Get a (list of) ``namespace(s)``
 
 ```R
@@ -185,6 +197,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSNamespace-create"/>
+
 ##### 4.4.2 Create a new ``namespace``
 
 ```R
@@ -192,6 +205,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSNamespace-update"/>
+
 ##### 4.4.3 Update an existing ``namespace``
 
 ```R
@@ -199,6 +213,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSNamespace-delete"/>
+
 ##### 4.4.4 Delete an existing ``namespace``
 
 ```R
@@ -208,6 +223,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 The ``recurse`` parameter allows to delete all layers published under the deleted namespace.
 
 <a name="vectordata"/>
+
 #### 4.5 Manage **vector data** with GeoServer
 
 <a name="GSDataStore"/>
@@ -216,6 +232,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/datastores.html
 
 <a name="GSDataStores-get"/>
+
 ###### 4.5.1.1 Get a (list of) ``dataStore(s)``
 
 ```R
@@ -230,6 +247,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSDataStore-create"/>
+
 ###### 4.5.1.2 Create a new ``dataStore``
 
 <a name="GSShapefileDataStore-create"/>
@@ -244,6 +262,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSDataStore-update"/>
+
 ###### 4.5.1.3 Update an existing ``dataStore``
 
 ```R
@@ -255,6 +274,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSDataStore-delete"/>
+
 ###### 4.5.1.4 Delete an existing ``dataStore``
 
 ```R
@@ -265,11 +285,13 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 
 
 <a name="GSFeatureType"/>
+
 ##### 4.5.2 Manipulate GeoServer ``featureType``
 
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/featuretypes.html
 
 <a name="GSFeatureType-get"/>
+
 ###### 4.5.2.1 Get a (list of) ``featureType(s)``
 
 ```R
@@ -284,6 +306,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSFeatureType-create"/>
+
 ###### 4.5.2.2 Create a new ``featureType``
 
 ```R
@@ -310,6 +333,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSFeatureType-update"/>
+
 ###### 4.5.2.3 Update an existing ``featureType``
 
 ```R
@@ -323,6 +347,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ```
 
 <a name="GSFeatureType-delete"/>
+
 ###### 4.5.2.4 Delete an existing ``featureType``
 
 ```R
@@ -332,11 +357,13 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 The ``recurse`` parameter allows to delete the layer published for the deleted featureType.
 
 <a name="GSLayer"/>
+
 ##### 4.5.3 Manipulate GeoServer ``layers``
 
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/layers.html
 
 <a name="GSLayer-get"/>
+
 ###### 4.5.3.1 Get a (list of) ``layer(s)``
 
 ```R
@@ -351,6 +378,7 @@ The ``recurse`` parameter allows to delete the layer published for the deleted f
 ```
 
 <a name="GSLayer-create"/>
+
 ###### 4.5.3.2 Create a new ``layer``
 
 This method shows how to _publish_ a created ``featureType`` (as created in [4.6.2 Create a new ``FeatureType``](https://github.com/eblondel/geosapi/wiki#GSFeatureType-create))
@@ -364,6 +392,7 @@ This method shows how to _publish_ a created ``featureType`` (as created in [4.6
 ```
 
 <a name="GSLayer-update"/>
+
 ###### 4.5.3.3 Update an existing ``layer``
 
 ```R
@@ -380,12 +409,14 @@ This method shows how to _publish_ a created ``featureType`` (as created in [4.6
 ```
 
 <a name="publishFeatureLayer"/>
+
 ##### 4.5.4 Publication of GeoServer feature layer
 
 GeoServer manages feature data layers by means of two different types of resources: the ``featureType`` and the ``layer``. When created, the latter will _publish_ the former. Hence, in order to **publish** a complete feature data layer, two GeoServer resources should be created. The below methods allow the user to do both creation through a **single** method. To distinguish them from the above API methods and avoid confusion, we don't use the terminology **create** / **delete** but **publish** / **unpublish**.
 
 
 <a name="publishFeatureLayer-publish"/>
+
 ###### 4.5.4.1 Publish Geoserver feature layer
 
 The method ``publishLayer`` will sequentially do two requests to GeoServer:
@@ -422,6 +453,7 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 ```
 
 <a name="publishFeatureLayer-unpublish"/>
+
 ###### 4.5.4.1 Unpublish Geoserver feature layer
 
 The method ``publishLayer`` will sequentially do two requests to GeoServer:
@@ -435,14 +467,17 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 ```
 
 <a name="rasterdata"/>
+
 #### 4.6. Manage **raster data** with GeoServer
 
 Currently not supported with ``geosapi`` R package
 
 <a name="styles"/>
+
 #### 4.7. Manage **styles** with GeoServer
 
 <a name="GSStyle-get"/>
+
 ##### 4.7.1 Get a (list of) ``style``(s)
 
 ```R
@@ -458,6 +493,7 @@ From GeoServer 2.2, it is also possible to get the content of a style, ie the SL
 ```
 
 <a name="GSStyle-create"/>
+
 ##### 4.7.2 Create a new ``style``
 
 ```R
@@ -467,6 +503,7 @@ From GeoServer 2.2, it is also possible to get the content of a style, ie the SL
 ```
 
 <a name="GSStyle-update"/>
+
 ##### 4.7.3 Update a new ``style``
 
 ```R
@@ -476,6 +513,7 @@ From GeoServer 2.2, it is also possible to get the content of a style, ie the SL
 ```
 
 <a name="GSStyle-delete"/>
+
 ##### 4.7.4 Delete an existing ``style``
 
 ```R
@@ -485,11 +523,13 @@ From GeoServer 2.2, it is also possible to get the content of a style, ie the SL
 All methods describe here above also support a ``ws`` argument where a workspace can be specified.
 
 <a name="package_api"/>
+
 ### 5. API documentation
 
 TBD
 
 <a name="package_issues"/>
+
 ### 6. Issue reporting
 ***
 
