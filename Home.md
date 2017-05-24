@@ -352,8 +352,8 @@ vtp1 <- GSVirtualTableParameter$new(name = "flag", defaultValue = "FRA", regexpV
 vtp2 <- GSVirtualTableParameter$new(name = "start_year", defaultValue = "2000",regexpValidator = "^[\\d]+$")
 vtp3 <- GSVirtualTableParameter$new(name = "end_year", defaultValue = "2010",regexpValidator = "^[\\d]+$")
 vt$addParameter(vtp1)
+vt$addParameter(vtp2)
 vt$addParameter(vtp3)
-vt$addParameter(vtp4)
 
 ##add virtual table to featureType
 featureType$setVirtualTable(vt)
