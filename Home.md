@@ -332,6 +332,33 @@ The ``recurse`` parameter allows to delete all layers published under the delete
   created <- gsman$createFeatureType("topp", "taz_shapes", featureType)
 ```
 
+**How to set a Geoserver SQL View**
+
+With ``geosapi``, it is also possible to configure a Geoserver SQL View, possibly with dynamic parameters. For this, GeoServer uses the concept of _VirtualTable_. The code below explains how to configure such virtual table with ``geosapi``:
+
+```R
+
+##virtual table
+vt <- GSVirtualTable$new()
+vt$setName("view name")
+vt$setSql("select * from mydataset where flag = '%flag%' and year between %start_year% and %end_year%")
+
+## incase of spatial virtual table, specify the geometry column name, type and SRID
+vtg <- GSVirtualTableGeometry$new(name = "the_geom", type = "MultiPolygon", srid = 4326)
+vt$setGeometry(vtg)
+
+##in case of dynamic parameters handled in your sql (bound with %)
+vtp1 <- GSVirtualTableParameter$new(name = "flag", defaultValue = "FRA", regexpValidator = "^[\\w\\d\\s]+$")
+vtp2 <- GSVirtualTableParameter$new(name = "start_year", defaultValue = "2000",regexpValidator = "^[\\d]+$")
+vtp3 <- GSVirtualTableParameter$new(name = "end_year", defaultValue = "2010",regexpValidator = "^[\\d]+$")
+vt$addParameter(vtp1)
+vt$addParameter(vtp3)
+vt$addParameter(vtp4)
+
+##add virtual table to featureType
+featureType$setVirtualTable(vt)
+```
+
 <a name="GSFeatureType-update"/>
 
 ###### 4.5.2.3 Update an existing ``featureType``
