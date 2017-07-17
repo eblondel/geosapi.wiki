@@ -50,6 +50,11 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.5.4 Publication of GeoServer feature layer**](#publishFeatureLayer)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4.1 Publish Geoserver feature layer](#publishFeatureLayer-publish)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4.2 Unpublish Geoserver feature layer](#publishFeatureLayer-unpublish)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.5.5 GeoServer ``layer groups``**](#GSLayerGroup)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.5.1 Get a (list of) ``layer group(s)``](#GSLayer-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.5.2 Create a new ``layer group``](#GSLayerGroup-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.5.3 Update a new ``layer group``](#GSLayerGroup-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.5.4 Delete a new ``layer group``](#GSLayerGroup-delete)<br/>
 &nbsp;&nbsp;&nbsp;[**4.6 Manage raster data in GeoServer**](#rasterdata)<br/>
 &nbsp;&nbsp;&nbsp;[**4.7 Manage styles in GeoServer**](#styles)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.1 Get a (list of) ``style(s)``](#GSStyle-get)<br/>
@@ -491,6 +496,64 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 ```R
   #try to unpublish the complete layer (featuretype + layer)
   published <- gsman$unpublishLayer("topp", "taz_shapes", "tasmania_cities2")
+```
+
+<a name="GSLayerGroup"/>
+
+##### 4.5.5 Manipulate GeoServer ``layer groups``
+
+>**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/layers.html
+
+<a name="GSLayerGroup-get"/>
+
+###### 4.5.5.1 Get a (list of) ``layer group(s)``
+
+```R
+  #get layer groups objects
+  layerGroups <- gsman$getLayerGroups()
+
+  #get layer group names only
+  layerGroupNames <- gsman$getLayerGroupNames()
+
+  #get layer group by name
+  layerGroup <- gsman$getLayerGroup("test_layergroup")
+```
+
+<a name="GSLayerGroup-create"/>
+
+###### 4.5.5.2 Create a new ``layer group``
+
+```R
+  lyr <- GSLayerGroup$new()
+  lyr$setName("test_layergroup")
+  lyr$setTitle("title")
+  lyr$setAbstract("abstract")
+  lyr$setMode("SINGLE")
+  lyr$addLayer(layer = "tasmania_cities", style = "generic")
+  lyr$setBounds(-180,-90,180,90,crs = "EPSG:4326")
+  gsman$createLayerGroup(layerGroup = lyr)
+```
+
+<a name="GSLayerGroup-update"/>
+
+###### 4.5.5.3 Update an existing ``layer group``
+
+```R
+  lyr <- GSLayerGroup$new()
+  lyr$setName("test_layergroup")
+  lyr$setTitle("title")
+  lyr$setAbstract("abstract 2")
+  lyr$setMode("SINGLE")
+  lyr$addLayer(layer = "tasmania_cities", style = "generic")
+  lyr$setBounds(-180,-90,180,90,crs = "EPSG:4326")
+  gsman$updateLayerGroup(layerGroup = lyr)
+```
+
+<a name="GSLayerGroup-delete"/>
+###### 4.5.5.4 Delete an existing ``layer group``
+
+```R
+  deleted <- gsman$deleteLayerGroup("test_layergroup")
 ```
 
 <a name="rasterdata"/>
