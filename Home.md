@@ -550,6 +550,7 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 ```
 
 <a name="GSLayerGroup-delete"/>
+
 ###### 4.5.5.4 Delete an existing ``layer group``
 
 ```R
