@@ -502,7 +502,7 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 ##### 4.5.5 Manipulate GeoServer ``layer groups``
 
->**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/layers.html
+>**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/layergroups.html
 
 <a name="GSLayerGroup-get"/>
 
