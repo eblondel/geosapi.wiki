@@ -329,7 +329,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
   featureType$setNativeBoundingBox(-180,-90,180,90, crs ="EPSG:4326") 
   
   md1 <- GSMetadataLink$new(type = "text/xml", metadataType = "ISO19115:2003", content = "http://somelink.org/xml")
-  featureType$addMetadataLink(md)
+  featureType$addMetadataLink(md1)
   md2 <- GSMetadataLink$new(type = "text/html", metadataType = "ISO19115:2003", content = "http://somelink.org/html")
   featureType$addMetadataLink(md2)
 
