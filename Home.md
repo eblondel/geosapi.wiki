@@ -486,7 +486,7 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 <a name="publishFeatureLayer-unpublish"/>
 
-###### 4.5.4.1 Unpublish Geoserver feature layer
+###### 4.5.4.2 Unpublish Geoserver feature layer
 
 The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
