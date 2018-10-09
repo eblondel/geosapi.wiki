@@ -11,29 +11,33 @@ The changes are accessible:
 
 **Corrections**
 
+* [#32](https://github.com/eblondel/geosapi/issues/32) datastore decoding breaks with empty description
+* [#33](https://github.com/eblondel/geosapi/issues/33) uploadShapefile returns Internal Server error linked to mimeType
 
 **Enhancements**
 
-* 
+_No enhancements_
 
 **New Features**
 
-
+_No new features_
 
 
 ## **_0.3_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-published-blue.svg)](https://cran.r-project.org/package=geosapi)
 
 **Corrections**
 
-
+* [#30](https://github.com/eblondel/geosapi/issues/30) unpublishLayer bug in if conditions
 
 **Enhancements**
 
-* 
+* [#23](https://github.com/eblondel/geosapi/issues/23) Add integration tests for GSShapefileDirectoryDataStore
 
 **New Features**
 
-
+* [#19](https://github.com/eblondel/geosapi/issues/19) Add support for GS Postgis dataStore
+* [#25](https://github.com/eblondel/geosapi/issues/25) Add support for GS Oracle NG datastore
+* [#27](https://github.com/eblondel/geosapi/issues/27) Add FeatureType support for CQL Filter
 
 # **[geosapi 0.2](https://github.com/eblondel/geosapi/issues?milestone=2)**
 
@@ -45,11 +49,13 @@ _No corrections_
 
 **Enhancements**
 
-_No enhancements_
+* [#20](https://github.com/eblondel/geosapi/issues/20) Allow inheritance of specific datastore classes
 
 **New Features**
 
 * [#17](https://github.com/eblondel/geosapi/issues/17) GSFeatureType - encoding/decoding of metadata VirtualTable
+* [#22](https://github.com/eblondel/geosapi/issues/22) Add support for GS Directory of shapefiles dataStore
+* [#23](https://github.com/eblondel/geosapi/issues/23) Add support for LayerGroup
 
 
 # **[geosapi 0.1](https://github.com/eblondel/geosapi/issues?milestone=1)**
