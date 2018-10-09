@@ -35,22 +35,24 @@ The changes are accessible:
 
 
 
-# **[geosapi 0.2](https://github.com/eblondel/geosapi/issues?milestone=2)** - COMPLETE
+# **[geosapi 0.2](https://github.com/eblondel/geosapi/issues?milestone=2)**
 
 ## **_0.2_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-published-blue.svg)](https://cran.r-project.org/package=geosapi)
 
 **Corrections**
 
-
+_No corrections_
 
 **Enhancements**
 
-* 
+_No enhancements_
 
 **New Features**
 
+* [#17](https://github.com/eblondel/geosapi/issues/17) GSFeatureType - encoding/decoding of metadata VirtualTable
 
-# **[geosapi 0.1](https://github.com/eblondel/geosapi/issues?milestone=1)** - COMPLETE
+
+# **[geosapi 0.1](https://github.com/eblondel/geosapi/issues?milestone=1)**
 
 ## **_0.1_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-published-blue.svg)](https://cran.r-project.org/package=geosapi)
 
@@ -67,3 +69,4 @@ The changes are accessible:
 * [#11](https://github.com/eblondel/geosapi/issues/11) Support of GS Version
 * [#12](https://github.com/eblondel/geosapi/issues/12) Support of catalog reload operation
 * [#13](https://github.com/eblondel/geosapi/issues/12) CRUD operations for styles + getSLDBody method
+* [#18](https://github.com/eblondel/geosapi/issues/18) Set Travis CI docker geoserver instance for integration tests
