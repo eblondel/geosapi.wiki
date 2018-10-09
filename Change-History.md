@@ -16,7 +16,7 @@ The changes are accessible:
 
 **Enhancements**
 
-_No enhancements_
+* [#23](https://github.com/eblondel/geosapi/issues/23) Add integration tests for GSShapefileDirectoryDataStore
 
 **New Features**
 
@@ -31,7 +31,7 @@ _No new features_
 
 **Enhancements**
 
-* [#23](https://github.com/eblondel/geosapi/issues/23) Add integration tests for GSShapefileDirectoryDataStore
+_No enhancements_
 
 **New Features**
 
