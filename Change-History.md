@@ -5,9 +5,9 @@ The changes are accessible:
 * by type of issues: **Corrections**, **Enhancements**, **New features**
 
 
-# **[geosapi 0.3](https://github.com/eblondel/geosapi/issues?milestone=3)** - ONGOING
+# **[geosapi 0.4](https://github.com/eblondel/geosapi/issues?milestone=4)** - ONGOING
 
-## **_0.3-1_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-unavailable-orange.svg)](https://cran.r-project.org/package=geosapi)
+## **_0.4-0_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-unavailable-orange.svg)](https://cran.r-project.org/package=geosapi)
 
 **Corrections**
 
@@ -22,6 +22,8 @@ The changes are accessible:
 
 _No new features_
 
+
+# **[geosapi 0.3](https://github.com/eblondel/geosapi/issues?milestone=3)**
 
 ## **_0.3_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-published-blue.svg)](https://cran.r-project.org/package=geosapi)
 
