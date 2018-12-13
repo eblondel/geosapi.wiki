@@ -7,7 +7,7 @@ The changes are accessible:
 
 # **[geosapi 0.4](https://github.com/eblondel/geosapi/issues?milestone=4)** - ONGOING
 
-## **_0.4-0_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-unavailable-orange.svg)](https://cran.r-project.org/package=geosapi)
+## **_0.4_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-unavailable-orange.svg)](https://cran.r-project.org/package=geosapi)
 
 **Corrections**
 
