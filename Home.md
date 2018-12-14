@@ -626,7 +626,53 @@ All methods describe here above also support a ``ws`` argument where a workspace
 
 ##### 4.8.1 Workspace settings
 
-TBD
+Geoserver allows to activate settings by workspace. In such case, this will overwrite the global Geoserver settings. Activating these settings is required to set-up specific OGC service capabilities par workspace (see next section).
+
+<a name="GSWorkspaceSettings-create"/>
+
+###### 4.8.1.1 Create a workspace settings
+
+Creating a workspace settings is equivalent to check the "Enabled" checkbox in the _Settings_ section of a workspace edition page in the GeoServer UI. To create it (assuming a workspace named ``geosapi``), run the following code:
+
+```R
+settings <- GSWorkspaceSettings$new()
+settings$setNumDecimals(5) #custom number of decimals for data published in this workspace
+created <- gsman$createWorkspaceSettings("geosapi", settings)
+```
+
+<a name="GSWorkspaceSettings-get"/>
+
+###### 4.8.1.2 Get a workspace settings
+
+To get a workspace settings, use the following code:
+
+```R
+geosapi_settings <- gsman$getWorkspaceSettings("geosapi")
+```
+
+This method can be used in view of updating a workspace settings.
+
+<a name="GSWorkspaceSettings-update"/>
+
+###### 4.8.1.3 Update a workspace settings
+
+Similar method can be used for updating the workspace configuration:
+
+```R
+settings <- gsman$getWorkspaceSettings("geosapi")
+settings$setNumDecimals(9) #change number of decimals
+created <- gsman$updateWorkspaceSettings("geosapi", settings)
+```
+
+<a name="GSWorkspaceSettings-delete"/>
+
+###### 4.8.1.4 Delete a workspace settings
+
+The settings can be deleted (equivalent of unchecking the "Enabled" checkbox in a workspace settings section):
+
+```R
+deleted <- gsman$deleteWorkspaceSettings("geosapi")
+```
 
 <a name="settings_services"/>
 
