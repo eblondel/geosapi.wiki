@@ -3,12 +3,19 @@
 
 R Interface to GeoServer REST API – Allows to perform programmatically from R
 
-* CRUD operations (Create, Read, Update, Delete)  on GeoServer resources including ``workspace``, ``namespaces``, ``dataStores`` ``featureTypes``, ``layers``, ``styles``, etc. 
+* CRUD operations (Create, Read, Update, Delete)  on GeoServer resources including ``workspace``, ``namespaces``, ``dataStores`` ``featureTypes``, ``layers``, ``styles``, ``settings`` (workspaces, OGC services) etc. 
 * Data upload to Geoserver data directory (e.g. upload shapefile)
 
 ***
 
-If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.blondel1@gmail.com) 
+If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.blondel1@gmail.com)
+
+Many thanks to the following organizations that have provided fundings for strenghtening the ``geosapi`` package:
+
+<a href="http://www.grid.unep.ch"><img src="http://www.grid.unep.ch/images/icons/GRID_black_eng.png"></a>
+
+<a href="http://www.fao.org"><img src="http://www.fao.org/figis/website/assets/images/templates/shared/faologo/en.png" width="180" height="60"></a>
+
 
 ***
 
