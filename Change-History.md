@@ -20,7 +20,8 @@ The changes are accessible:
 
 **New Features**
 
-_No new features_
+* [#35](https://github.com/eblondel/geosapi/issues/35) Support CRUD operations for workspace settings
+* [#36](https://github.com/eblondel/geosapi/issues/35) Support CRUD operations for OGC service (WMS/WFS/WCS) settings
 
 
 # **[geosapi 0.3](https://github.com/eblondel/geosapi/issues?milestone=3)**
