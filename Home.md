@@ -678,11 +678,11 @@ deleted <- gsman$deleteWorkspaceSettings("geosapi")
 
 <a name="settings_services"/>
 
-#### 4.9 Manage OGC Service settings with GeoServer
+#### 4.9 Manage OGC Service (WMS/WFS/WCS) settings with GeoServer
 
 <a name="GSServiceSettings-get"/>
 
-##### 4.9.1 Get an OGC service settings
+##### 4.9.1 Get an OGC service (WMS/WFS/WCS) settings
 
 To get an OGC service settings (global, or workspace specific), geosapi offers a generic method that can be used as follows:
 
@@ -708,7 +708,7 @@ Analog methods are available for WFS and WCS.
 
 <a name="GSServiceSettings-update"/>
 
-##### 4.9.2 Update an OGC service settings
+##### 4.9.2 Update an OGC service (WMS/WFS/WCS) settings
 
 OGC service settings can be updated, for example to activate/deactivate the service and fill minimum metadata (name, title, abstract). The following examples shows how to do update WMS global configuration and by workspace:
 
@@ -742,9 +742,21 @@ updated <- gsman$updateWmsSettings(wmsSettings, ws = "geosapi")
 
 <a name="GSServiceSettings-enable"/>
 
-##### 4.9.3 Enable/Disable an OGC service settings
+##### 4.9.3 Enable/Disable an OGC service (WMS/WFS/WCS)
 
 To make OGC service enabling/disabling easier for users, additional shortcut methods were set-up in geosapi. The following code examples show you how to enable/disable WMS/WFS/WCS
+
+* Enable/Disable Global OGC services
+
+```
+#disable global WMS
+gsman$disableWMS()
+#enable global WFS and WCS
+gsman$enableWFS()
+gsman$enableWCS()
+```
+
+* Enable/Disable OGC services at workspace level
 
 ```R
 #activates WMS for workspace 'geosapi'
