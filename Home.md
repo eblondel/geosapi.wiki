@@ -61,6 +61,9 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.2 Create a new ``style``](#GSStyle-create)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.3 Update a new ``style``](#GSStyle-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.4 Delete a new ``style``](#GSStyle-delete)<br/>
+&nbsp;&nbsp;&nbsp;[**4.8 Manage settings in GeoServer**](#settings)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.1 Workspace settings](#settings_workspaces)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.2 OGC Services settings](#settings_services)<br/>
 [**5. API Documentation**](#package_api)<br/>
 [**6. Issue reporting**](#package_issues)<br/>
 
@@ -614,6 +617,22 @@ From GeoServer 2.2, it is also possible to get the content of a style, ie the SL
 ```
 
 All methods describe here above also support a ``ws`` argument where a workspace can be specified.
+
+<a name="settings"/>
+
+#### 4.8. Manage **settings** with GeoServer
+
+<a name="settings_workspaces"/>
+
+##### 4.8.1 Workspace settings
+
+TBD
+
+<a name="settings_services"/>
+
+##### 4.8.2 OGC Service settings
+
+TBD
 
 <a name="package_api"/>
 
