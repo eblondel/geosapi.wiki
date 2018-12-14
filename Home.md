@@ -61,9 +61,12 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.2 Create a new ``style``](#GSStyle-create)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.3 Update a new ``style``](#GSStyle-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.4 Delete a new ``style``](#GSStyle-delete)<br/>
-&nbsp;&nbsp;&nbsp;[**4.8 Manage settings in GeoServer**](#settings)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.1 Workspace settings](#settings_workspaces)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.2 OGC Services settings](#settings_services)<br/>
+&nbsp;&nbsp;&nbsp;[**4.8 Manage workspace settings in GeoServer**](#settings_workspaces)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.1 Create a workspace setting](#GSWorkspaceSettings-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.2 Get a workspace setting](#GSWorkspaceSettings-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.3 Update a workspace setting](#GSWorkspaceSettings-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.4 Delete a workspace setting](#GSWorkspaceSettings-delete)<br/>
+&nbsp;&nbsp;&nbsp;[**4.9 Manage workspace OGC service settings in GeoServer**](#settings_services)<br/>
 [**5. API Documentation**](#package_api)<br/>
 [**6. Issue reporting**](#package_issues)<br/>
 
@@ -618,19 +621,15 @@ From GeoServer 2.2, it is also possible to get the content of a style, ie the SL
 
 All methods describe here above also support a ``ws`` argument where a workspace can be specified.
 
-<a name="settings"/>
-
-#### 4.8. Manage **settings** with GeoServer
-
 <a name="settings_workspaces"/>
 
-##### 4.8.1 Workspace settings
+#### 4.8. Manage **workspace settings** with GeoServer
 
 Geoserver allows to activate settings by workspace. In such case, this will overwrite the global Geoserver settings. Activating these settings is required to set-up specific OGC service capabilities par workspace (see next section).
 
 <a name="GSWorkspaceSettings-create"/>
 
-###### 4.8.1.1 Create a workspace settings
+##### 4.8.1 Create a workspace settings
 
 Creating a workspace settings is equivalent to check the "Enabled" checkbox in the _Settings_ section of a workspace edition page in the GeoServer UI. To create it (assuming a workspace named ``geosapi``), run the following code:
 
@@ -642,7 +641,7 @@ created <- gsman$createWorkspaceSettings("geosapi", settings)
 
 <a name="GSWorkspaceSettings-get"/>
 
-###### 4.8.1.2 Get a workspace settings
+##### 4.8.2 Get a workspace settings
 
 To get a workspace settings, use the following code:
 
@@ -654,7 +653,7 @@ This method can be used in view of updating a workspace settings.
 
 <a name="GSWorkspaceSettings-update"/>
 
-###### 4.8.1.3 Update a workspace settings
+##### 4.8.3 Update a workspace settings
 
 Similar method can be used for updating the workspace configuration:
 
@@ -666,7 +665,7 @@ created <- gsman$updateWorkspaceSettings("geosapi", settings)
 
 <a name="GSWorkspaceSettings-delete"/>
 
-###### 4.8.1.4 Delete a workspace settings
+##### 4.8.4 Delete a workspace settings
 
 The settings can be deleted (equivalent of unchecking the "Enabled" checkbox in a workspace settings section):
 
@@ -676,7 +675,7 @@ deleted <- gsman$deleteWorkspaceSettings("geosapi")
 
 <a name="settings_services"/>
 
-##### 4.8.2 OGC Service settings
+#### 4.9 Manage OGC Service settings with GeoServer
 
 TBD
 
