@@ -13,6 +13,7 @@ The changes are accessible:
 
 * [#32](https://github.com/eblondel/geosapi/issues/32) datastore decoding breaks with empty description
 * [#33](https://github.com/eblondel/geosapi/issues/33) uploadShapefile returns Internal Server error linked to mimeType
+* [#45](https://github.com/eblondel/geosapi/issues/45) Disable OGC service doesn't work for worskpace settings
 
 **Enhancements**
 
@@ -21,7 +22,7 @@ The changes are accessible:
 **New Features**
 
 * [#35](https://github.com/eblondel/geosapi/issues/35) Support CRUD operations for workspace settings
-* [#36](https://github.com/eblondel/geosapi/issues/35) Support CRUD operations for OGC service (WMS/WFS/WCS) settings
+* [#36](https://github.com/eblondel/geosapi/issues/36) Support CRUD operations for OGC service (WMS/WFS/WCS) settings
 
 
 # **[geosapi 0.3](https://github.com/eblondel/geosapi/issues?milestone=3)**
