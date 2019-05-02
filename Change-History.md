@@ -4,10 +4,25 @@ The changes are accessible:
 * by package version: Versions of ``geosapi`` follow the following format: **<major_version>.<minor_version>-<revision_number>** For example: 0.3-1 is the 1st revision of ``0.3``. For each package version, a tag will indicate if the package has been submitted on CRAN or not.
 * by type of issues: **Corrections**, **Enhancements**, **New features**
 
+# **[geosapi 0.5](https://github.com/eblondel/geosapi/issues?milestone=5)** - ONGOING
 
-# **[geosapi 0.4](https://github.com/eblondel/geosapi/issues?milestone=4)** - ONGOING
+## **_0.5_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-unpublished-yellow.svg)](https://cran.r-project.org/package=geosapi)
 
-## **_0.4_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-unavailable-orange.svg)](https://cran.r-project.org/package=geosapi)
+**Corrections**
+
+_Nothing_
+
+**Enhancements**
+
+_Nothing_
+
+**New Features**
+
+_Nothing_
+
+# **[geosapi 0.4](https://github.com/eblondel/geosapi/issues?milestone=4)**
+
+## **_0.4_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-published-blue.svg)](https://cran.r-project.org/package=geosapi)
 
 **Corrections**
 
