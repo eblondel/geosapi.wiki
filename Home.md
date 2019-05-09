@@ -198,6 +198,7 @@ The ``GSManager`` inherits all methods of resource dependent managers, to provid
 The ``recurse`` parameter allows to delete all layers published under the deleted workspace.
 
 <a name="GSNamespace"/>
+
 #### 4.4 Manipulate GeoServer ``namespaces``
 
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/namespaces.html
