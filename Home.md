@@ -249,6 +249,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 #### 4.5 Manage **vector data** with GeoServer
 
 <a name="GSDataStore"/>
+
 ##### 4.5.1 Manipulate GeoServer ``dataStores``
 
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/datastores.html
@@ -273,6 +274,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 ###### 4.5.1.2 Create a new ``dataStore``
 
 <a name="GSShapefileDataStore-create"/>
+
 ####### 4.5.1.2.1 Create a **Shapefile** ``dataStore``
 
 ```R
@@ -451,6 +453,7 @@ This method shows how to _publish_ a created ``featureType`` (as created in [4.6
 ```
 
 <a name="GSLayer-delete"/>
+
 ###### 4.5.3.4 Delete an existing ``layer``
 
 ```R
