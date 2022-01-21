@@ -93,8 +93,7 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.9.1 Get an OGC service (WMS/WFS/WCS) settings](#GSServiceSettings-get)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.9.2 Update an OGC service (WMS/WFS/WCS) settings](#GSServiceSettings-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.9.3 Enable/Disable an OGC service (WMS/WFS/WCS)](#GSServiceSettings-enable)<br/>
-[**5. API Documentation**](#package_api)<br/>
-[**6. Issue reporting**](#package_issues)<br/>
+[**5. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
 
@@ -1077,15 +1076,9 @@ gsman$disableWFS("geosapi")
 gsman$disableWCS("geosapi")
 ```
 
-<a name="package_api"/>
-
-### 5. API documentation
-
-TBD
-
 <a name="package_issues"/>
 
-### 6. Issue reporting
+### 5. Issue reporting
 ***
 
 Issues can be reported at https://github.com/eblondel/geosapi/issues
