@@ -286,7 +286,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 
 <a name="GSShapefileDataStore-create"/>
 
-####### 4.5.1.2.1 Create a **Shapefile** ``dataStore``
+* 4.5.1.2.1 Create a **Shapefile** ``dataStore``
 
 ```R
   ds = GSShapefileDataStore$new(dataStore="topp_datastore",
@@ -298,7 +298,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 
 <a name="GSShapefileDirectoryDataStore-create"/>
 
-####### 4.5.1.2.2 Create a **Shapefiles Directory** ``dataStore``
+* 4.5.1.2.2 Create a **Shapefiles Directory** ``dataStore``
 
 ```R
   ds = GSShapefileDirectoryDataStore$new(dataStore="topp_datastore",
@@ -310,7 +310,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 
 <a name="GSShapefileDirectoryDataStore-create"/>
 
-####### 4.5.1.2.3 Create a **GeoPackage** ``dataStore``
+* 4.5.1.2.3 Create a **GeoPackage** ``dataStore``
 
 ```R
   ds = GSGeoPackageDataStore$new(dataStore="topp_datastore",
@@ -643,7 +643,7 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 <a name="GSGeoTIFFCoverageStore-create"/>
 
-####### 4.6.1.2.1 Create a **GeoTIFF** ``coveragestore``
+* 4.6.1.2.1 Create a **GeoTIFF** ``coveragestore``
 
 ```R
   cs = GSGeoTIFFCoverageStore$new(name="sfdem_new", description = "sfdem_new description", enabled = TRUE)
@@ -652,7 +652,7 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 <a name="GSWorldImageCoverageStore-create"/>
 
-####### 4.6.1.2.2 Create a **WorldImage** ``coveragestore``
+* 4.6.1.2.2 Create a **WorldImage** ``coveragestore``
 
 ```R
   cs = GSWorldImageCoverageStore$new(name="sfdem_new", description = "sfdem_new description", enabled = TRUE)
@@ -661,7 +661,7 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 <a name="GSArcGridCoverageStore-create"/>
 
-####### 4.6.1.2.3 Create a **ArcGrid** ``coveragestore``
+* 4.6.1.2.3 Create a **ArcGrid** ``coveragestore``
 
 ```R
   cs = GSArcGridCoverageStore$new(name="sfdem_new", description = "sfdem_new description", enabled = TRUE)
@@ -670,7 +670,7 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 <a name="GSImageMosaicCoverageStore-create"/>
 
-####### 4.6.1.2.4 Create a **ImageMosaic** ``coveragestore``
+* 4.6.1.2.4 Create a **ImageMosaic** ``coveragestore``
 
 ```R
   cs = GSImageMosaicCoverageStore$new(name="sfdem_new", description = "sfdem_new description", enabled = TRUE)
