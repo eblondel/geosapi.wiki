@@ -40,6 +40,8 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.1 Get a (list of) ``dataStore(s)``](#GSDataStore-get)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.2 Create a new ``dataStore``](#GSDataStore-create)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.2.1 Create a **Shapefile** ``dataStore``](#GSShapefileDataStore-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.2.2 Create a **Shapefiles Directory** ``dataStore``](#GSShapefileDirectoryDataStore-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.2.3 Create a **GeoPackage** ``dataStore``](#GSGeoPackageDataStore-create)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.3 Update a new ``dataStore``](#GSDataStore-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.4 Delete a new ``dataStore``](#GSDataStore-delete)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.5.2 GeoServer ``featureTypes``**](#GSFeatureType)<br/>
@@ -282,6 +284,30 @@ The ``recurse`` parameter allows to delete all layers published under the delete
                                 description = "topp_datastore description",
                                 enabled = TRUE,
                                 url = "file:data/shapefiles/states.shp")
+  created <- gsman$createDataStore("topp", ds)
+```
+
+<a name="GSShapefileDirectoryDataStore-create"/>
+
+####### 4.5.1.2.2 Create a **Shapefiles Directory** ``dataStore``
+
+```R
+  ds = GSShapefileDirectoryDataStore$new(dataStore="topp_datastore",
+                                description = "topp_datastore description",
+                                enabled = TRUE,
+                                url = "file:data/shapefiles")
+  created <- gsman$createDataStore("topp", ds)
+```
+
+<a name="GSShapefileDirectoryDataStore-create"/>
+
+####### 4.5.1.2.3 Create a **GeoPackage** ``dataStore``
+
+```R
+  ds = GSGeoPackageDataStore$new(dataStore="topp_datastore",
+                                description = "topp_datastore description",
+                                enabled = TRUE,
+                                database = "file:data/somefile.gpkg")
   created <- gsman$createDataStore("topp", ds)
 ```
 
