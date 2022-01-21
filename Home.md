@@ -44,24 +44,25 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.2.3 Create a **GeoPackage** ``dataStore``](#GSGeoPackageDataStore-create)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.3 Update a new ``dataStore``](#GSDataStore-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1.4 Delete a new ``dataStore``](#GSDataStore-delete)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.5.2 GeoServer ``featureTypes``**](#GSFeatureType)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2.1 Get a (list of) ``featureType(s)``](#GSFeatureType-get)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2.2 Create a new ``featureType``](#GSFeatureType-create)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2.3 Update a new ``featureType``](#GSFeatureType-update)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2.4 Delete a new ``featureType``](#GSFeatureType-delete)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.5.2 Upload features/vector data**](#GSFeatureType-upload)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.5.3 GeoServer ``featureTypes``**](#GSFeatureType)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.1 Get a (list of) ``featureType(s)``](#GSFeatureType-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.2 Create a new ``featureType``](#GSFeatureType-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.3 Update a new ``featureType``](#GSFeatureType-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.4 Delete a new ``featureType``](#GSFeatureType-delete)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.5.3 GeoServer ``layers``**](#GSLayer)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.1 Get a (list of) ``layer(s)``](#GSLayer-get)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.2 Create a new ``layer``](#GSLayer-create)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.3 Update a new ``layer``](#GSLayer-update)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3.4 Delete a new ``layer``](#GSLayer-delete)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.5.4 Publication of GeoServer feature layer**](#publishFeatureLayer)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4.1 Publish Geoserver feature layer](#publishFeatureLayer-publish)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4.2 Unpublish Geoserver feature layer](#publishFeatureLayer-unpublish)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.5.5 GeoServer ``layer groups``**](#GSLayerGroup)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.5.1 Get a (list of) ``layer group(s)``](#GSLayerGroup-get)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.5.2 Create a new ``layer group``](#GSLayerGroup-create)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.5.3 Update a new ``layer group``](#GSLayerGroup-update)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.5.4 Delete a new ``layer group``](#GSLayerGroup-delete)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4.1 Get a (list of) ``layer(s)``](#GSLayer-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4.2 Create a new ``layer``](#GSLayer-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4.3 Update a new ``layer``](#GSLayer-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.4.4 Delete a new ``layer``](#GSLayer-delete)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.5.5 Publication of GeoServer feature layer**](#publishFeatureLayer)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.5.1 Publish Geoserver feature layer](#publishFeatureLayer-publish)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.5.2 Unpublish Geoserver feature layer](#publishFeatureLayer-unpublish)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.5.6 GeoServer ``layer groups``**](#GSLayerGroup)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.6.1 Get a (list of) ``layer group(s)``](#GSLayerGroup-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.6.2 Create a new ``layer group``](#GSLayerGroup-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.6.3 Update a new ``layer group``](#GSLayerGroup-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.6.4 Delete a new ``layer group``](#GSLayerGroup-delete)<br/>
 &nbsp;&nbsp;&nbsp;[**4.6 Manage raster data in GeoServer**](#rasterdata)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.6.1 GeoServer ``coveragestores``**](#GSCoverageStore)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.1 Get a (list of) ``coveragestore(s)``](#GSCoverageStore-get)<br/>
@@ -72,11 +73,12 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.2.4 Create a **ImageMosaic** ``coveragestore``](#GSImageMosaicCoverageStore-create)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.3 Update a new ``coveragestore``](#GSCoverageStore-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.4 Delete a new ``coveragetore``](#GSCoverageStore-delete)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.6.2 GeoServer ``coverages``**](#GSCoverage)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.2.1 Get a (list of) ``coverage(s)``](#GSCoverage-get)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.2.2 Create a new ``coverage``](#GSCoverage-create)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.2.3 Update a new ``coverage``](#GSCoverage-update)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.2.4 Delete a new ``coverage``](#GSCoverage-delete)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.6.2 Upload coverage/raster data**](#GSCoverage-upload)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.6.3 GeoServer ``coverages``**](#GSCoverage)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.3.1 Get a (list of) ``coverage(s)``](#GSCoverage-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.3.2 Create a new ``coverage``](#GSCoverage-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.3.3 Update a new ``coverage``](#GSCoverage-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.3.4 Delete a new ``coverage``](#GSCoverage-delete)<br/>
 &nbsp;&nbsp;&nbsp;[**4.7 Manage styles in GeoServer**](#styles)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.1 Get a (list of) ``style(s)``](#GSStyle-get)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.2 Create a new ``style``](#GSStyle-create)<br/>
@@ -345,16 +347,21 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 
 The ``recurse`` parameter allows to delete all layers published under the deleted datastore.
 
+<a name="GSFeatureType-upload"/>
+
+##### 4.5.2 Upload features/vector data
+
+TODO
 
 <a name="GSFeatureType"/>
 
-##### 4.5.2 Manipulate GeoServer ``featureType``
+##### 4.5.3 Manipulate GeoServer ``featureType``
 
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/featuretypes.html
 
 <a name="GSFeatureType-get"/>
 
-###### 4.5.2.1 Get a (list of) ``featureType(s)``
+###### 4.5.3.1 Get a (list of) ``featureType(s)``
 
 ```R
   #get featureType objects
@@ -369,7 +376,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 
 <a name="GSFeatureType-create"/>
 
-###### 4.5.2.2 Create a new ``featureType``
+###### 4.5.3.2 Create a new ``featureType``
 
 ```R
   #create featuretype object
@@ -423,7 +430,7 @@ featureType$setVirtualTable(vt)
 
 <a name="GSFeatureType-update"/>
 
-###### 4.5.2.3 Update an existing ``featureType``
+###### 4.5.3.3 Update an existing ``featureType``
 
 ```R
   #fetch featureType and update some properties
@@ -437,7 +444,7 @@ featureType$setVirtualTable(vt)
 
 <a name="GSFeatureType-delete"/>
 
-###### 4.5.2.4 Delete an existing ``featureType``
+###### 4.5.3.4 Delete an existing ``featureType``
 
 ```R
   deleted <- gsman$deleteFeatureType("topp", "taz_shapes", "tasmania_cities2", recurse = TRUE)
@@ -447,13 +454,13 @@ The ``recurse`` parameter allows to delete the layer published for the deleted f
 
 <a name="GSLayer"/>
 
-##### 4.5.3 Manipulate GeoServer ``layers``
+##### 4.5.4 Manipulate GeoServer ``layers``
 
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/layers.html
 
 <a name="GSLayer-get"/>
 
-###### 4.5.3.1 Get a (list of) ``layer(s)``
+###### 4.5.4.1 Get a (list of) ``layer(s)``
 
 ```R
   #get layer objects
@@ -468,9 +475,9 @@ The ``recurse`` parameter allows to delete the layer published for the deleted f
 
 <a name="GSLayer-create"/>
 
-###### 4.5.3.2 Create a new ``layer``
+###### 4.5.4.2 Create a new ``layer``
 
-This method shows how to _publish_ a created ``featureType`` (as created in [4.6.2 Create a new ``FeatureType``](https://github.com/eblondel/geosapi/wiki#GSFeatureType-create))
+This method shows how to _publish_ a created ``featureType`` (as created in [4.5.3 Create a new ``FeatureType``](https://github.com/eblondel/geosapi/wiki#GSFeatureType-create))
 
 ```R
   layer <- GSLayer$new()
@@ -482,7 +489,7 @@ This method shows how to _publish_ a created ``featureType`` (as created in [4.6
 
 <a name="GSLayer-update"/>
 
-###### 4.5.3.3 Update an existing ``layer``
+###### 4.5.4.3 Update an existing ``layer``
 
 ```R
   lyr <- gsman$getLayer("tasmania_cities")
@@ -492,7 +499,7 @@ This method shows how to _publish_ a created ``featureType`` (as created in [4.6
 
 <a name="GSLayer-delete"/>
 
-###### 4.5.3.4 Delete an existing ``layer``
+###### 4.5.4.4 Delete an existing ``layer``
 
 ```R
   deleted <- gsman$deleteLayer("tasmania_cities2")
@@ -500,14 +507,14 @@ This method shows how to _publish_ a created ``featureType`` (as created in [4.6
 
 <a name="publishFeatureLayer"/>
 
-##### 4.5.4 Publication of GeoServer feature layer
+##### 4.5.5 Publication of GeoServer feature layer
 
 GeoServer manages feature data layers by means of two different types of resources: the ``featureType`` and the ``layer``. When created, the latter will _publish_ the former. Hence, in order to **publish** a complete feature data layer, two GeoServer resources should be created. The below methods allow the user to do both creation through a **single** method. To distinguish them from the above API methods and avoid confusion, we don't use the terminology **create** / **delete** but **publish** / **unpublish**.
 
 
 <a name="publishFeatureLayer-publish"/>
 
-###### 4.5.4.1 Publish Geoserver feature layer
+###### 4.5.5.1 Publish Geoserver feature layer
 
 The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
@@ -544,7 +551,7 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 <a name="publishFeatureLayer-unpublish"/>
 
-###### 4.5.4.2 Unpublish Geoserver feature layer
+###### 4.5.5.2 Unpublish Geoserver feature layer
 
 The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
@@ -558,13 +565,13 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 <a name="GSLayerGroup"/>
 
-##### 4.5.5 Manipulate GeoServer ``layer groups``
+##### 4.5.6 Manipulate GeoServer ``layer groups``
 
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/layergroups.html
 
 <a name="GSLayerGroup-get"/>
 
-###### 4.5.5.1 Get a (list of) ``layer group(s)``
+###### 4.5.6.1 Get a (list of) ``layer group(s)``
 
 ```R
   #get layer groups objects
@@ -579,7 +586,7 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 <a name="GSLayerGroup-create"/>
 
-###### 4.5.5.2 Create a new ``layer group``
+###### 4.5.6.2 Create a new ``layer group``
 
 ```R
   lyr <- GSLayerGroup$new()
@@ -594,7 +601,7 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 <a name="GSLayerGroup-update"/>
 
-###### 4.5.5.3 Update an existing ``layer group``
+###### 4.5.6.3 Update an existing ``layer group``
 
 ```R
   lyr <- GSLayerGroup$new()
@@ -609,7 +616,7 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 <a name="GSLayerGroup-delete"/>
 
-###### 4.5.5.4 Delete an existing ``layer group``
+###### 4.5.6.4 Delete an existing ``layer group``
 
 ```R
   deleted <- gsman$deleteLayerGroup("test_layergroup")
@@ -703,15 +710,21 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 The ``recurse`` parameter allows to delete all coverages published under the deleted coveragestore.
 
+<a name="GSCoverage-upload"/>
+
+##### 4.6.2 Upload coverage/raster data
+
+TODO
+
 <a name="GSCoverage"/>
 
-##### 4.5.2 Manipulate GeoServer ``coverages``
+##### 4.6.3 Manipulate GeoServer ``coverages``
 
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/coverages.html
 
 <a name="GSCoverage-get"/>
 
-###### 4.5.2.1 Get a (list of) ``coverage(s)``
+###### 4.6.3.1 Get a (list of) ``coverage(s)``
 
 ```R
   #get coverage objects
@@ -726,7 +739,7 @@ The ``recurse`` parameter allows to delete all coverages published under the del
 
 <a name="GSCoverage-create"/>
 
-###### 4.5.2.2 Create a new ``coverage``
+###### 4.6.3.2 Create a new ``coverage``
 
 ```R
   #create coverage object
@@ -784,7 +797,7 @@ With ``geosapi``, it is also possible to configure a Geoserver Coverage View. Fo
 
 <a name="GSCoverage-update"/>
 
-###### 4.6.2.3 Update an existing ``coverage``
+###### 4.6.3.3 Update an existing ``coverage``
 
 ```R
   #fetch coverage and update some properties
@@ -798,7 +811,7 @@ With ``geosapi``, it is also possible to configure a Geoserver Coverage View. Fo
 
 <a name="GSCoverage-delete"/>
 
-###### 4.6.2.4 Delete an existing ``coverage``
+###### 4.6.3.4 Delete an existing ``coverage``
 
 ```R
   deleted <- gsman$deleteCoverage("sf", "sfdem", "sfdem", recurse = TRUE)
