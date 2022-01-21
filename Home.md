@@ -741,7 +741,32 @@ The ``recurse`` parameter allows to delete all coverages published under the del
 
 ##### 4.6.2 Upload coverage/raster data
 
-TODO
+The `geosapi` offers methods to upload coverage data to configured `coveragestores`. A generic method `gsman$uploadCoverage` allows to upload any kind of coverage data type supported by GeoServer, by specifying the file extension. To upload data, several parameters have to be specified including:
+* `ws`: the workspace in which the datastore is configured
+* `ds`: the datastore in which data has to be uploaded
+* `endpoint`: choice among `file` (use a local file content as body), `url` (use a file URL), or `external` (path to a file). Important note: So far only `file` was tested and is supported.
+* `extension`: the data file extension
+* `configure`: either `none` (upload only, with no coverage/layer configured by default), `first` (upload and configure coverae/layer over the uploaded data)
+* `update`: update strategy, either `append` (upload that will fails in case data was already uploaded), or `overwrite` (overwrite the already uploaded data if existing)
+* `filename`: filename of the data resource to upload 
+* `charset`: character set of the data resource
+* `contentType: data content type
+
+To simplify the upload, several coverage-specific methods were designed targeting specific data file extensions. These methods share the same parameters as above except the `extension` and `contentType` that will be pre-set according to the data upload format:
+* `uploadGeoTIFF`: upload a GeoTIFF file
+* `uploadWorldImage`: upload a WorldImage file
+* `uploadArcGrid`: upload an ArcGrid file
+* `uploadImageMosaic`: upload an ImageMosaic
+
+Example with a GeoTIFF upload
+
+```r
+  uploaded <- gsman$uploadGeoTIFF(
+	ws = "sf", cs = "sfdem_new",
+    endpoint = "file", configure = "none", update = "overwrite",
+    filename = system.file("extdata/sfdem_new.tif", package = "geosapi")
+  )
+```
 
 <a name="GSCoverage"/>
 
