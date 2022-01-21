@@ -72,6 +72,11 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.2.4 Create a **ImageMosaic** ``coveragestore``](#GSImageMosaicCoverageStore-create)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.3 Update a new ``coveragestore``](#GSCoverageStore-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.4 Delete a new ``coveragetore``](#GSCoverageStore-delete)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.6.2 GeoServer ``coverages``**](#GSCoverage)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.2.1 Get a (list of) ``coverage(s)``](#GSCoverage-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.2.2 Create a new ``coverage``](#GSCoverage-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.2.3 Update a new ``coverage``](#GSCoverage-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.2.4 Delete a new ``coverage``](#GSCoverage-delete)<br/>
 &nbsp;&nbsp;&nbsp;[**4.7 Manage styles in GeoServer**](#styles)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.1 Get a (list of) ``style(s)``](#GSStyle-get)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.2 Create a new ``style``](#GSStyle-create)<br/>
@@ -700,6 +705,108 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 The ``recurse`` parameter allows to delete all coverages published under the deleted coveragestore.
 
+<a name="GSCoverage"/>
+
+##### 4.5.2 Manipulate GeoServer ``coverages``
+
+>**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/coverages.html
+
+<a name="GSCoverage-get"/>
+
+###### 4.5.2.1 Get a (list of) ``coverage(s)``
+
+```R
+  #get coverage objects
+  covlist <- gsman$getCoverages("sf", "sfdem")
+
+  #get coverage names only
+  covnames <- gsman$getCoverageNames("sf", "sfdem")
+
+  #get coverage by name
+  cov <- gsman$getCoverage("sf", "sfdem", "sfdem")
+```
+
+<a name="GSCoverage-create"/>
+
+###### 4.5.2.2 Create a new ``coverage``
+
+```R
+  #create coverage object
+  cov <- GSCoverage$new()
+  cov$setName("sfdem_new")
+  cov$setNativeName("sfdem_new")
+  cov$setTitle("Title for sfdem")
+  cov$setDescription("Description for sfdem")
+  cov$addKeyword("sfdem keyword1")
+  cov$addKeyword("sfdem keyword2")
+  cov$addKeyword("sfdem keyword3")
+  
+  md1 <- GSMetadataLink$new(
+    type = "text/xml",
+    metadataType = "ISO19115:2003",
+    content = "http://somelink.org/sfdem_new/xml"
+  )
+  cov$addMetadataLink(md1)
+  md2 <- GSMetadataLink$new(
+    type = "text/html",
+    metadataType = "ISO19115:2003",
+    content = "http://somelink.org/sfdem_new/html"
+  )
+  cov$addMetadataLink(md2)
+  
+  cov$setSrs("EPSG:4326")
+  cov$setNativeCRS("EPSG:26713")
+  cov$setLatLonBoundingBox(-103.87108701853181, 44.370187074132616, -103.62940739432703, 44.5016011535299, crs = "EPSG:4326")
+  cov$setNativeBoundingBox(589980, 4913700, 609000, 4928010, crs = "EPSG:26713")
+  
+  created <- gsman$createCoverage(ws = "sf", cs = "sfdem_new", coverage = cov)
+```
+
+**How to set a Geoserver Coverage View**
+
+With ``geosapi``, it is also possible to configure a Geoserver Coverage View. For this, GeoServer uses the concept of _CoverageView_. The code below explains how to configure such coverage view with ``geosapi``:
+
+```R
+
+  ##coverage view
+  coview <- GSCoverageView$new()
+  coview$setName("sfdem_new")
+  coview$setEnvelopeCompositionType("INTERSECTION")
+  coview$setSelectedResolution("BEST")
+  coview$setSelectedResolutionIndex(-1)
+  coviewband <- GSCoverageBand$new()
+  coviewband$setDefinition("sfdem_new@0")
+  coviewband$setIndex(0)
+  coviewband$addInputBand(GSInputCoverageBand$new( coverageName = "sfdem_new", band = 0))
+  coview$addBand(coviewband)
+
+  ##add coverage view to coverage
+  cov$setView(coview)
+```
+
+<a name="GSCoverage-update"/>
+
+###### 4.6.2.3 Update an existing ``coverage``
+
+```R
+  #fetch coverage and update some properties
+  cov <- gsman$getCoverage("sf", "sfdem", "sfdem")
+  cov$setAbstract("abstract updated")
+  cov$setEnabled(FALSE)
+  
+  #update coverage in GeoServer
+  updated <- gsman$updateCoverage("sf", "sfdem", cov)
+```
+
+<a name="GSCoverage-delete"/>
+
+###### 4.6.2.4 Delete an existing ``coverage``
+
+```R
+  deleted <- gsman$deleteCoverage("sf", "sfdem", "sfdem", recurse = TRUE)
+```
+
+The ``recurse`` parameter allows to delete the layer published for the deleted featureType.
 
 <a name="styles"/>
 
