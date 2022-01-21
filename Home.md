@@ -63,6 +63,15 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.5.3 Update a new ``layer group``](#GSLayerGroup-update)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.5.4 Delete a new ``layer group``](#GSLayerGroup-delete)<br/>
 &nbsp;&nbsp;&nbsp;[**4.6 Manage raster data in GeoServer**](#rasterdata)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[**4.6.1 GeoServer ``coveragestores``**](#GSCoverageStore)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.1 Get a (list of) ``coveragestore(s)``](#GSCoverageStore-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.2 Create a new ``coveragestore``](#GSCoverageStore-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.2.1 Create a **GeoTIFF** ``coveragestore``](#GSGeoTIFFCoverageStore-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.2.2 Create a **WorldImage** ``coveragestore``](#GSWorldImageCoverageStore-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.2.3 Create a **ArcGrid** ``coveragestore``](#GSArcGridCoverageStore-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.2.4 Create a **ImageMosaic** ``coveragestore``](#GSImageMosaicCoverageStore-create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.3 Update a new ``coveragestore``](#GSCoverageStore-update)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1.4 Delete a new ``coveragetore``](#GSCoverageStore-delete)<br/>
 &nbsp;&nbsp;&nbsp;[**4.7 Manage styles in GeoServer**](#styles)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.1 Get a (list of) ``style(s)``](#GSStyle-get)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.2 Create a new ``style``](#GSStyle-create)<br/>
@@ -256,7 +265,7 @@ The ``recurse`` parameter allows to delete all layers published under the delete
 
 >**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/datastores.html
 
-<a name="GSDataStores-get"/>
+<a name="GSDataStore-get"/>
 
 ###### 4.5.1.1 Get a (list of) ``dataStore(s)``
 
@@ -607,7 +616,90 @@ The method ``publishLayer`` will sequentially do two requests to GeoServer:
 
 #### 4.6. Manage **raster data** with GeoServer
 
-Currently not supported with ``geosapi`` R package
+<a name="GSCoverageStore"/>
+
+##### 4.6.1 Manipulate GeoServer ``coveragestores``
+
+>**GeoServer API doc**: http://docs.geoserver.org/stable/en/user/rest/api/coveragestores.html
+
+<a name="GSCoverageStore-get"/>
+
+###### 4.6.1.1 Get a (list of) ``coveragestore(s)``
+
+```R
+  #get coveragestore objects
+  cslist <- gsman$getCoverageStores("nurc")
+
+  #get coveragestore names only
+  csnames <- gsman$getCoverageStoreNames("nurc")
+
+  #get coveragestore by name
+  cs <- gsman$getCoverageStore("nurc", "mosaic")
+```
+
+<a name="GSCoverageStore-create"/>
+
+###### 4.6.1.2 Create a new ``coveragetore``
+
+<a name="GSGeoTIFFCoverageStore-create"/>
+
+####### 4.6.1.2.1 Create a **GeoTIFF** ``coveragestore``
+
+```R
+  cs = GSGeoTIFFCoverageStore$new(name="sfdem_new", description = "sfdem_new description", enabled = TRUE)
+  created <- gsman$createCoverageStore("sf", cs)
+```
+
+<a name="GSWorldImageCoverageStore-create"/>
+
+####### 4.6.1.2.2 Create a **WorldImage** ``coveragestore``
+
+```R
+  cs = GSWorldImageCoverageStore$new(name="sfdem_new", description = "sfdem_new description", enabled = TRUE)
+  created <- gsman$createCoverageStore("sf", cs)
+```
+
+<a name="GSArcGridCoverageStore-create"/>
+
+####### 4.6.1.2.3 Create a **ArcGrid** ``coveragestore``
+
+```R
+  cs = GSArcGridCoverageStore$new(name="sfdem_new", description = "sfdem_new description", enabled = TRUE)
+  created <- gsman$createCoverageStore("sf", cs)
+```
+
+<a name="GSImageMosaicCoverageStore-create"/>
+
+####### 4.6.1.2.4 Create a **ImageMosaic** ``coveragestore``
+
+```R
+  cs = GSImageMosaicCoverageStore$new(name="sfdem_new", description = "sfdem_new description", enabled = TRUE)
+  created <- gsman$createCoverageStore("sf", cs)
+```
+
+
+<a name="GSCoverageStore-update"/>
+
+###### 4.6.1.3 Update an existing ``coveragestore``
+
+```R
+  cs <- gsman$getCoverageStore("sf", "sfdem")
+  cs$setDescription("sfdem updated description")
+  cs$setEnabled(FALSE)
+  
+  updated <- gsman$updateCoverageStore("sf", cs)
+```
+
+<a name="GSCoverageStore-delete"/>
+
+###### 4.6.1.4 Delete an existing ``coveragestore``
+
+```R
+  deleted <- gsman$deleteCoverageStore("sf", "sfdem", recurse = TRUE)
+```
+
+The ``recurse`` parameter allows to delete all coverages published under the deleted coveragestore.
+
 
 <a name="styles"/>
 
