@@ -12,7 +12,7 @@ If you wish to sponsor geosapi, do not hesitate to [contact me](mailto:emmanuel.
 
 Many thanks to the following organizations that have provided fundings for strenghtening the ``geosapi`` package:
 
-<a href="http://www.grid.unep.ch"><img height=150 width=150 src="https://pbs.twimg.com/profile_images/1125507706276732933/NnJ77e3y_400x400.png"></a><a href="http://www.fao.org"><img height=200 width=200 src="http://www.fao.org/fileadmin/templates/family-farming-decade/images/FAO-IFAD-Logos/FAO-Logo-EN.svg"></a>
+<a href="https://unepgrid.ch/en"><img height=100 width=200 src="https://www.weadapt.org/sites/weadapt.org/files/styles/large/public/screenshot_2021-05-25_at_16.19.32_0.png?itok=iiEMf_S3"></a><a href="http://www.fao.org"><img height=100 width=200 src="http://www.fao.org/fileadmin/templates/family-farming-decade/images/FAO-IFAD-Logos/FAO-Logo-EN.svg"></a>
 
 
 ***
